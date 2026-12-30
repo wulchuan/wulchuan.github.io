@@ -1,262 +1,617 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>Liangchuan Wu · 吴良川 | Anhui University</title>
-  <meta name="description" content="Liangchuan Wu (吴良川), Anhui University. Research on Chang–Wilson–Wolff theory, Dunkl analysis, and two-weight inequalities; publications, preprints, and a research monograph.">
-  <link rel="canonical" href="https://wulchuan.github.io/">
-  <style>
-    :root { --paper:#fcfbf8; --ink:#222c36; --muted:#626d77; --blue:#245b7b; --line:#dce0df; --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:24px; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 var(--sans); -webkit-font-smoothing:antialiased; }
-    a { color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px; }
-    a:hover { text-decoration:underline; }
-    a:focus-visible { outline:2px solid var(--blue); outline-offset:5px; border-radius:2px; }
-    .wrap { width:min(1080px,calc(100% - 96px)); margin-inline:auto; }
-    .skip { position:absolute; top:-100px; left:16px; background:white; padding:8px 16px; z-index:10; }
-    .skip:focus { top:12px; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:28px 0 24px; border-bottom:1px solid var(--line); }
-    .brand { color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; flex-shrink:0; }
-    .brand span { margin-left:9px; font-weight:400; color:var(--muted); }
-    nav { display:flex; flex-wrap:wrap; gap:24px; font-size:13px; }
-    nav a { color:var(--muted); text-decoration:none; }
-    nav a:hover { color:var(--blue); }
-    .hero { display:grid; grid-template-columns:1fr 280px; align-items:center; gap:48px; padding:64px 0 57px; }
-    .eyebrow { color:var(--blue); font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin:0 0 18px; }
-    h1 { margin:0; font:normal clamp(40px,5.5vw,62px)/1.15 var(--serif); letter-spacing:-.035em; }
-    .chinese-name { margin:12px 0 0; color:var(--muted); font:normal 26px/1.5 var(--serif); letter-spacing:.12em; }
-    .affiliation { border-left:2px solid var(--line); padding-left:26px; }
-    .affiliation p { margin:0; }
-    .affiliation .university { font-size:17px; font-weight:500; }
-    .affiliation .cn { color:var(--muted); font-size:14px; margin:1px 0 15px; }
-    .affiliation a { font-size:14px; overflow-wrap:anywhere; }
-    .section { display:grid; grid-template-columns:180px minmax(0,1fr); gap:42px; padding:38px 0; border-top:1px solid var(--line); }
-    h2 { margin:0; font:normal 23px/1.35 var(--serif); letter-spacing:-.02em; }
-    h2 .cn { display:block; margin-top:7px; font:13px/1.5 var(--sans); color:var(--muted); letter-spacing:.04em; }
-    .section-content > :first-child { margin-top:0; }
-    .section-content > :last-child { margin-bottom:0; }
-    .intro { font-size:17px; line-height:1.85; max-width:740px; margin:0 0 15px; }
-    .translation { color:var(--muted); font-size:15px; line-height:1.95; margin:0; }
-    .education-list { list-style:none; padding:0; margin:0; }
-    .education-entry { display:grid; grid-template-columns:142px minmax(0,1fr); gap:22px; }
-    .education-entry + .education-entry { margin-top:28px; }
-    .education-date { margin:2px 0 0; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
-    .education-entry h3 { margin:0 0 7px; font:normal 21px/1.45 var(--serif); }
-    .education-entry h3 span { font:14px var(--sans); color:var(--muted); margin-left:10px; }
-    .education-degree { margin:0; font-size:15px; }
-    .education-cn, .education-advisor { margin:4px 0 0; font-size:13px; color:var(--muted); }
-    .papers { list-style:none; padding:0; margin:0; }
-    .paper { padding:0 0 27px; margin:0 0 27px; border-bottom:1px solid var(--line); }
-    .paper:last-child { margin-bottom:0; padding-bottom:0; border:0; }
-    .paper h3 { margin:0 0 8px; font:normal 21px/1.45 var(--serif); }
-    .paper h3 a { color:var(--ink); text-decoration:none; }
-    .paper h3 a:hover { color:var(--blue); text-decoration:underline; }
-    .math-inline { white-space:nowrap; }
-    .math-inline sup { font-size:.7em; line-height:0; }
-    .authors { margin:0 0 4px; color:var(--muted); font-size:13px; line-height:1.8; }
-    .journal { margin:0; font-size:13px; line-height:1.8; }
-    .paper-links { display:flex; gap:20px; flex-wrap:wrap; margin-top:10px; font-size:12px; }
-    .paper-links a { text-decoration:none; padding:2px 0; }
-    .paper-links a:hover { text-decoration:underline; }
-    .contact-email { display:inline-block; margin-bottom:11px; font-size:19px; overflow-wrap:anywhere; }
-    .contact-place { margin:0; color:var(--muted); font-size:14px; }
-    footer { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid var(--line); padding:24px 0 34px; color:var(--muted); font-size:11px; }
-    footer a { color:var(--muted); text-decoration:none; }
-    @media (max-width:800px) {
-      .wrap { width:calc(100% - 48px); }
-      .hero { grid-template-columns:1fr 240px; gap:24px; padding:48px 0; }
-      .section { grid-template-columns:140px minmax(0,1fr); gap:24px; }
-      nav { gap:16px; }
-    }
-    @media (max-width:600px) {
-      .wrap { width:calc(100% - 40px); }
-      .topbar { display:block; padding:20px 0; }
-      nav { margin-top:16px; gap:12px 20px; font-size:12px; }
-      .hero { grid-template-columns:1fr; padding:38px 0; gap:26px; }
-      .affiliation { padding-left:16px; }
-      h1 { font-size:43px; }
-      .chinese-name { font-size:23px; }
-      .section { grid-template-columns:1fr; gap:22px; padding:30px 0; }
-      h2 .cn { display:inline; margin-left:12px; }
-      .intro { font-size:16px; }
-      .education-entry { grid-template-columns:1fr; gap:8px; }
-      .paper h3 { font-size:20px; }
-      footer { padding-top:21px; gap:6px; }
-    }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-    @media print {
-      body { background:white; color:black; font-size:11pt; }
-      .wrap { width:100%; }
-      .topbar,footer { display:none; }
-      .hero { padding:12pt 0 24pt; }
-      h1 { font-size:32pt; }
-      .section { padding:18pt 0; }
-      .paper { break-inside:avoid; }
-      a { color:inherit; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liangchuan Wu · 吴良川 | Anhui University</title>
+<meta name="description" content="Liangchuan Wu, School of Mathematical Sciences at Anhui University. Harmonic analysis, square functions, Dunkl analysis and two-weight inequalities. Research, publications and preprints.">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="canonical" href="https://wulchuan.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23132f42'/%3E%3Cpath fill='none' stroke='%23faf7f0' stroke-width='2' d='M4 24Q14 -4 24 24T44 24M4 24Q14 52 24 24T44 24M4 24Q14 10 24 24T44 24M4 24Q14 38 24 24T44 24'/%3E%3Ccircle fill='%23e58c55' cx='24' cy='24' r='3'/%3E%3C/svg%3E">
+<style>:root{--paper:#fcfbf7;--ink:#132f42;--brick:#ad471f;--quiet:#506473;--rule:#c8d0cf;--blue:#185570;--sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,"PingFang SC",sans-serif;--serif:Georgia,"Times New Roman","Songti SC","STSong",serif}
+*{box-sizing:border-box}
+[hidden],html[lang=en] .zh,html[lang=zh-Hans] .en{display:none!important}
+body,h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{width:min(85.5%,1144px);margin-inline:auto}
+header,footer{font-size:15px}
+header{border-bottom:1px solid var(--rule)}
+a,button{color:inherit;text-decoration:none;transition:color .16s,background-color .16s}
+a:hover,button:hover{color:var(--brick)}
+button,input,select{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+svg{display:block;flex-shrink:0}
+:focus-visible{outline:2px solid #b84f29;outline-offset:4px}
+::selection{background:#f4d1bc;color:var(--ink)}
+.skip{position:absolute;left:12px;top:-80px;z-index:4;background:white;padding:.6em 1em}
+.skip:focus{top:8px}
+.mast,.brand,nav,#lang,.contact,.email,.more,.cctrl,.select-alpha,.growth,.figlink,.hgroup,.paperline,.paperline>span:last-child,.paperlinks,.paperlinks>a,.bhead,footer .wrap,.heading,.search,.filters{display:flex;align-items:center}
+.mast{height:84px;gap:42px}
+.brand{margin-right:auto;gap:12px;white-space:nowrap;font:22px var(--serif)}
+.brand [lang=zh-Hans]{letter-spacing:.12em;font-weight:600}
+.sig{width:50px}
+nav{height:100%;gap:clamp(20px,2.6vw,39px)}
+nav a{height:100%;display:grid;align-items:center;position:relative}
+nav a[aria-current]{color:var(--brick)}
+nav a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-bottom:2px solid}
+#lang{gap:7px;line-height:1.3;font-size:14px;padding-left:24px;border-left:1px solid #afbdbc;white-space:nowrap}
+#menuToggle{display:none}
+main{min-height:75vh;outline:none!important}
+h1,h2,h3,.math,.paperline strong{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(47px,5vw,66px);letter-spacing:-.042em;line-height:1.12}
+h2{font-size:clamp(31px,3.2vw,40px);line-height:1.15;letter-spacing:-.035em}
+h3{font-size:clamp(21px,1.9vw,26px);line-height:1.25;letter-spacing:-.022em}
+sup,sub{font-size:.67em;line-height:0}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:5%;padding:53px 0 54px}
+.eyebrow{font-size:12px;text-transform:uppercase;font-weight:600;color:var(--brick);letter-spacing:.16em;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";height:1px;width:30px;background:currentColor}
+.hero h1{font-size:clamp(52px,5.72vw,77px);margin:14px 0 18px;line-height:1.08}
+.affil{font:clamp(19px,1.63vw,22px)/1.4 var(--serif)}
+.loc{color:var(--quiet);font:15px var(--sans);padding-left:4px;white-space:nowrap}
+.intro{max-width:46ch;color:#364c5a;font-size:clamp(16px,1.32vw,18px);line-height:1.63;margin:22px 0 25px;text-wrap:pretty}
+.contact,.email,.more,.figlink,.paperlinks,.paperline>span:last-child,.essay a,.book a,.reset{font:500 15px/1.5 var(--sans);color:var(--blue);gap:8px}
+.contact{gap:25px;flex-wrap:wrap}
+.contact .more{border-left:1px solid var(--rule);padding-left:24px}
+.more svg,.area h3 svg{transition:transform .2s}
+.more:hover svg,.area:hover h3 svg{transform:translateX(3px)}
+.hero-art{align-self:center}
+#poisson{width:100%;color:#9eb1b8;overflow:visible}
+#poisson .inside{color:#205a74}
+.formula{font:italic 19px var(--serif)}
+#at{paint-order:stroke;stroke:var(--paper);stroke-opacity:.87;stroke-width:5;stroke-linejoin:round}
+.hero-art figcaption{max-width:470px;width:92%;margin:9px auto 0}
+.cctrl{justify-content:space-between;gap:12px;font-size:14px;line-height:1.4}
+.select-alpha,.growth{gap:11px}
+.select-alpha i{font:italic 19px var(--serif)}
+.alpha{display:flex;border:1px solid #bac7c8;border-radius:5px;overflow:hidden}
+.alpha button{height:32px;min-width:38px;font:18px var(--serif);border-left:1px solid #bac7c8}
+.alpha button:first-child{border:0}
+.alpha button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.alpha button:focus-visible{outline-offset:-3px}
+.growth .result{font-size:22px;color:var(--brick);white-space:nowrap}
+.rad{border-top:1px solid;padding-top:1px}
+.figlink{justify-content:center;width:fit-content;margin:15px auto 0;gap:6px;font-size:14px;color:#455f70}
+.figlink svg{width:16px}
+.hgroup{justify-content:space-between;padding:27px 0 20px;border-top:1px solid #9eafb5;align-items:baseline}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);margin:9px 0 46px}
+.area{padding:0 clamp(22px,3vw,46px);border-left:1px solid var(--rule)}
+.area:first-child{padding-left:0;border:0}
+.area:last-child{padding-right:0}
+.mini{width:55px;margin:0 0 14px -2px;color:#1f5470}
+.area h3{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.area h3 svg{color:var(--brick);width:18px}
+.area p,.by,.venue,.paperline small{color:var(--quiet);font-size:15.5px;line-height:1.64}
+.paperline{padding:20px 0;border-top:1px solid #dbe0dd;gap:20px;justify-content:space-between}
+.paperline>span:last-child{white-space:nowrap;font-size:14px;gap:5px}
+.paperline strong{display:block;font-size:21px;letter-spacing:-.012em;line-height:1.32}
+.paperline small{display:block;margin-top:5px;font-size:14px}
+footer{margin-top:75px;border-top:1px solid var(--rule);padding:25px 0 35px;color:var(--quiet)}
+footer .wrap{gap:16px 28px;font-size:14px}
+footer .email{font-size:14px}
+#toTop{margin-left:auto}
+.view:not(#home){padding-top:55px}
+.heading{margin-bottom:35px;gap:18px;align-items:baseline}
+.count{font:23px var(--serif);color:var(--brick)}
+.filters{gap:14px;padding:0 0 30px;border-bottom:1px solid #a9b8ba}
+.search,.filters select{height:44px;border-radius:5px;border:1px solid var(--rule);background:#fffefa;font-size:15px;padding-inline:14px}
+.search{flex-grow:1;gap:12px;color:var(--quiet)}
+.search:focus-within{outline:2px solid var(--brick)}
+.search input{border:0;outline:none!important;width:100%;background:none;padding:0;color:var(--ink)}
+.filters select{min-width:145px;cursor:pointer}
+.filters select.topicfilter{min-width:208px}
+.reset{margin-left:7px;padding:7px}
+.none{padding:65px 0;color:var(--quiet)}
+.yearset,.reading,.book,.about-row{display:grid;grid-template-columns:23% 1fr;gap:4%}
+.yearset{padding:36px 0 32px;border-bottom:1px solid var(--rule);grid-template-columns:16% 1fr}
+.yearset:last-child{border:0;padding-bottom:0}
+.yearset h2,.about-row h2{font-size:30px}
+.yearset>div{max-width:850px}
+.paper+.paper{margin-top:25px;padding-top:24px;border-top:1px solid #dfe3e0}
+.paper h3{font-size:clamp(21px,2vw,25px);line-height:1.3;margin-bottom:7px}
+.venue{color:#334957;margin-top:3px}
+.paperlinks{gap:20px;font-size:14px;margin-top:9px}
+.paperlinks a{gap:4px;font-size:14px}
+.paperlinks button{border-left:1px solid var(--rule);padding-left:18px}
+.paperlinks button:first-child{border:0;padding-left:0}
+#bib{width:min(690px,94vw);border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:25px;border-radius:8px}
+#bib::backdrop{background:#081f30a8}
+.bhead{justify-content:space-between}
+.bhead h2{font-size:30px}
+.close{font-size:30px;line-height:1;padding:5px}
+pre{font:14px/1.58 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1ec;padding:1.15em}
+.copy{background:var(--ink);padding:9px 15px;border-radius:4px;color:white;margin-top:8px;font-size:15px}
+.copy:hover{background:var(--blue);color:white}
+.copy-result{font-size:14px}
+.reading,.book,.about-row{border-top:1px solid var(--rule);padding-top:38px}
+.contents{position:sticky;top:30px;align-self:start}
+.contents a{font-size:15px;display:block;padding:8px 0;color:var(--quiet);line-height:1.42}
+.contents a[aria-current],.contents a:hover{color:var(--brick)}
+.essay{max-width:755px}
+.essay section{scroll-margin-top:32px}
+.essay section+section{margin-top:45px;border-top:1px solid var(--rule);padding-top:40px}
+.essay h2,.book h2{font-size:clamp(31px,3.1vw,41px);margin-bottom:22px}
+.essay h3{margin:29px 0 12px}
+.essay p,.book p,.about-row p{font:19px/1.72 var(--serif);color:#253e50;text-wrap:pretty}
+.essay p+p,.book p+p{margin-top:16px}
+.essay p a,.book p a{font:inherit;color:var(--blue);text-decoration:underline;text-decoration-color:#92b2be;text-underline-offset:4px;text-decoration-thickness:1px}
+.essay a:hover,.book a:hover{color:var(--brick)}
+.essay .display{font:22px/1.6 var(--serif);padding:16px 0;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.display i,.math i{font-family:var(--serif)}
+.essay .more,.book .more{width:fit-content;margin-top:22px}
+.orbit{float:right;margin:0 0 16px 34px;width:230px;text-align:center}
+.orbit svg{width:100%}
+.orbit figcaption{font:14px/1.4 var(--sans);color:var(--quiet)}
+.book{grid-template-columns:29% 1fr;gap:7%}
+.frontis{color:#24536d;background:#edf1ed;display:grid;place-items:center;padding:7%;align-self:start}
+.frontis svg{width:100%;height:auto}
+.book .eyebrow{margin:12px 0 20px}
+.book .byline{font:16px/1.6 var(--sans);color:var(--quiet);padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.about-row+.about-row{margin-top:35px}
+.about-row .email{margin-top:12px;width:fit-content}
+.about-row dt{color:var(--quiet);font-size:15px;font-variant-numeric:tabular-nums;padding-top:3px}
+.about-row dl{display:grid;grid-template-columns:175px 1fr;gap:20px 14px}
+.about-row dd{font-size:16px}
+.about-row dd strong{font:21px var(--serif);display:block;margin-bottom:4px}
+html[lang=zh-Hans] .hero h1{font-size:68px;letter-spacing:.085em;margin:23px 0 19px}
+html[lang=zh-Hans] :is(h1,h2,h3,.affil){font-weight:600;letter-spacing:.015em}
+html[lang=zh-Hans] .catalog h3,html[lang=zh-Hans] .book h2,html[lang=zh-Hans] .paperline strong{font-weight:400;letter-spacing:-.02em}
+html[lang=zh-Hans] .essay p,html[lang=zh-Hans] .book p,html[lang=zh-Hans] .about-row p{font:17px/1.92 var(--sans)}
+html[lang=zh-Hans] .eyebrow{font-size:14px}
+html[lang=zh-Hans] .intro{line-height:1.9;max-width:26em}
+html[lang=zh-Hans] .area p{line-height:1.8}
+@media(max-width:1150px){
+ .wrap{width:89%}.mast{gap:26px}nav{gap:22px}.hero{gap:3.5%}.contact{gap:16px}.contact .more{padding-left:15px}
+ .hero-art figcaption{width:97%}.select-alpha,.growth{gap:7px}.alpha button{min-width:35px}
+ .area{padding:0 22px}.brand{font-size:20px}.sig{width:43px}
+}
+@media(max-width:975px){
+ .wrap{width:91%}.mast{height:74px;gap:18px}.brand{gap:8px;font-size:19px}.sig{width:39px}nav{gap:16px;font-size:14px}#lang{padding-left:13px}
+ .hero{padding-block:39px}.contact,.contact a,.cctrl{font-size:14px}.select-alpha,.growth{gap:6px}.alpha button{min-width:33px}
+ .figlink{font-size:13px}.areas{margin-bottom:32px}.area{padding-inline:18px}.area h3{gap:6px}.area p{font-size:15px}.intro{font-size:16px}.contact{gap:11px}
+ .reading{grid-template-columns:185px 1fr}.book{gap:4%}
+}
+@media(max-width:850px){
+ header{position:relative;z-index:3}.mast{height:68px;gap:20px}.sig{width:41px}.brand{font-size:20px}
+ #menuToggle{display:grid;align-content:center;gap:6px;width:36px;height:40px;justify-items:center}
+ #menuToggle span{width:23px;height:1.6px;background:currentColor}
+ #menuToggle[aria-expanded=true] span:first-child{transform:translateY(3.8px) rotate(45deg)}
+ #menuToggle[aria-expanded=true] span:last-child{transform:translateY(-3.8px) rotate(-45deg)}
+ #lang{border:0;padding-left:0;height:42px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-block:1px solid var(--rule);padding:15px 5%;height:auto;box-shadow:0 14px 20px #1628360c}
+ nav.open{display:grid;gap:0;grid-template-columns:1fr 1fr}
+ nav a{padding:.75em 0;font-size:16px}nav a[aria-current]:after{display:none}
+ .wrap{width:89%}.hero{grid-template-columns:1fr;gap:26px;padding:42px 0}
+ .hero h1{font-size:clamp(48px,9vw,70px)}.intro{max-width:56ch;margin:16px 0 20px}
+ .hero-art{width:min(100%,550px);margin-inline:auto}.hero-art figcaption{width:95%}
+ .area{padding:0 16px}.areas{gap:0}.area h3{align-items:start;font-size:20px}.area h3 svg{display:none}
+ .filters{flex-wrap:wrap;gap:10px}.search{width:100%;flex-basis:100%}
+ .yearset,.reading,.about-row{grid-template-columns:1fr;gap:18px}
+ .contents{position:static;display:flex;flex-wrap:wrap;gap:5px 20px}
+ .contents a{font-size:14px;padding:2px 0}.reading{padding-top:19px;gap:35px}
+ .orbit{width:180px;margin-left:19px}.book{grid-template-columns:1fr}.frontis{max-width:240px}
+ .about-row{padding-top:24px}.view:not(#home){padding-top:34px}.heading{margin-bottom:24px}
+ .hero-art .cctrl{font-size:15px}.alpha button{height:38px;min-width:42px}
+}
+@media(max-width:650px){
+ .hero{padding:34px 0 33px;gap:25px}.hero h1{font-size:clamp(38px,11vw,62px);margin:13px 0 14px}
+ html[lang=zh-Hans] .hero h1{font-size:51px;margin:17px 0}
+ .eyebrow{font-size:11px}.affil{font-size:18px}.loc{font-size:14px}.intro{font-size:16px}
+ .hero-art figcaption{width:100%;margin-top:6px}.hero-art .cctrl{font-size:13px;gap:5px}.alpha button{min-width:33px;height:34px}
+ .growth .result{font-size:19px}.figlink{margin-top:12px}.cctrl.long .growth>span:not(.result){display:none}
+ .contact,.contact a{font-size:13.5px;gap:6px}.contact .more{margin-left:6px;padding-left:13px}
+ .hgroup{padding:22px 0 15px}.hgroup h2{font-size:29px}.hgroup .more{font-size:13px;gap:4px}.more svg{width:16px}
+ .areas{grid-template-columns:1fr;gap:0;margin:0 0 12px}.area{border-left:0;display:grid;grid-template-columns:51px 1fr;column-gap:16px;padding:17px 0 20px}
+ .area:first-child{padding-top:6px}.area+.area{border-top:1px solid #dce1df}.area h3{font-size:22px;justify-content:space-between;align-items:center;margin-bottom:5px}.area h3 svg{display:block}.area p{grid-column:2}.mini{width:48px;grid-row:1/3;margin-top:2px}
+ .paperline{align-items:start;flex-direction:column;gap:6px}.paperline strong{font-size:19px}
+ footer{margin-top:44px}footer .wrap{flex-wrap:wrap;justify-content:space-between}footer .email{display:none}
+ .filters select.topicfilter,.filters select{min-width:0;padding-inline:7px;font-size:14px;flex:1 1 0}
+ .filters{padding-bottom:22px;gap:8px}.filters select.topicfilter{flex:1.43}.reset{margin-left:0;padding:4px}
+ .search,.search input{font-size:16px}.paper h3{font-size:21px}.by,.venue{font-size:14.5px}
+ .yearset{padding:24px 0}.yearset h2{font-size:25px}
+ .essay p,.book p,.about-row p{font-size:18px}.essay .display{font-size:19px}.essay h2,.book h2{font-size:29px}
+ .orbit{float:none;width:205px;margin:0 auto 25px}.about-row dl{grid-template-columns:1fr;gap:7px}.about-row dt:not(:first-child){margin-top:14px}
+ .book{gap:20px}.frontis{max-width:180px}.contents{gap:6px 14px}
+}
+@media(max-width:380px){
+ .mast{gap:9px}.brand{font-size:17px}.hero-art .cctrl{font-size:12px}.alpha button{min-width:28px}
+ .contact,.contact a{font-size:12.5px}.contact .more{padding-left:9px;margin-left:3px}
+ .hgroup h2{font-size:25px}.hgroup .more{font-size:12px}.cctrl.long .select-alpha>span{font-size:0}
+}
+@media print{nav,#lang,#menuToggle,.filters,.paperlinks,footer,.contents,button{display:none!important}.wrap{width:100%}.reading{display:block}.paper{break-inside:avoid}body{background:white}}
+.view h1:focus,.view h2:focus{outline:none}
+.view{scroll-margin-top:110px}
+html{overflow-anchor:none;scrollbar-gutter:stable}
+@supports (-webkit-touch-callout:none){html{scrollbar-gutter:auto}}
+.growth>.en,.growth>.zh{white-space:nowrap}
+@media(min-width:851px) and (max-width:1100px){
+ .hero-art .long .growth>span:not(.result){font-size:0}
+ .hero-art .long .growth>span:not(.result):after{content:"p → ∞";font:italic 15px var(--serif)}
+ .hero-art .cctrl.long{gap:3px}
+}
+@media(max-width:650px){
+ .hero-art .cctrl{font-size:13px}
+ .cctrl.long{gap:5px}
+ .area p{text-wrap:pretty}
+}
+@media(max-width:380px){
+ .hero-art .cctrl{font-size:12px}.growth>.en,.growth>.zh{font-size:0}
+ .growth>span:not(.result):after{content:"p → ∞";font:italic 14px var(--serif)}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content / <span lang="zh-Hans">跳至正文</span></a>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#main">Liangchuan Wu <span lang="zh-Hans">吴良川</span></a>
-      <nav aria-label="Main navigation / 主导航">
-        <a href="#research">Research <span lang="zh-Hans">研究</span></a>
-        <a href="#education">Education <span lang="zh-Hans">教育</span></a>
-        <a href="#publications">Publications <span lang="zh-Hans">论文</span></a>
-        <a href="#preprints">Selected preprints <span lang="zh-Hans">精选预印本</span></a>
-        <a href="#monograph">Monograph <span lang="zh-Hans">专著</span></a>
-        <a href="#contact">Contact <span lang="zh-Hans">联系</span></a>
-      </nav>
-    </header>
-    <main id="main">
-      <div class="hero">
-        <div>
-          <p class="eyebrow">Harmonic analysis · <span lang="zh-Hans">调和分析</span></p>
-          <h1>Liangchuan Wu</h1>
-          <p class="chinese-name" lang="zh-Hans">吴良川</p>
-        </div>
-        <div class="affiliation">
-          <p class="university">Anhui University</p>
-          <p class="cn" lang="zh-Hans">安徽大学</p>
-          <a href="mailto:wuliangchuan@ahu.edu.cn">wuliangchuan@ahu.edu.cn</a>
-        </div>
-      </div>
+<a href="#main" class="skip"><span class="en">Skip to content</span><span class="zh">跳至正文</span></a>
+<header><div class="wrap mast">
+<a href="#home" class="brand" aria-label="Liangchuan Wu · 吴良川"><svg viewBox="0 0 58 44" aria-hidden="true" class="sig"><path d="M2 21 C11 45 17 45 28 21 S45 -3 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 39 17 39 28 21 S45 3 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 33 17 33 28 21 S45 9 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 27 17 27 28 21 S45 15 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 21 17 21 28 21 S45 21 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 15 17 15 28 21 S45 27 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 9 17 9 28 21 S45 33 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 3 17 3 28 21 S45 39 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C11 -3 17 -3 28 21 S45 45 56 21" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="21" r="2.6" fill="var(--brick)"/></svg><span class="en" lang="zh-Hans">吴良川</span><span class="zh" lang="en">Liangchuan Wu</span></a>
+<nav id="menu" aria-label="Main navigation" data-aria="主导航"><a href="#home"><span class="en" lang="en">Home</span><span class="zh" lang="zh-Hans">首页</span></a><a href="#research"><span class="en" lang="en">Research</span><span class="zh" lang="zh-Hans">研究</span></a><a href="#publications"><span class="en" lang="en">Publications</span><span class="zh" lang="zh-Hans">论文</span></a><a href="#preprints"><span class="en" lang="en">Preprints</span><span class="zh" lang="zh-Hans">预印本</span></a><a href="#books"><span class="en" lang="en">Books</span><span class="zh" lang="zh-Hans">专著</span></a><a href="#about"><span class="en" lang="en">About</span><span class="zh" lang="zh-Hans">简介</span></a></nav>
+<button id="lang" aria-label="切换至中文" data-aria="Switch to English" type="button"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></svg><span class="en" lang="zh-Hans">中文</span><span class="zh" lang="en">English</span></button>
+<button id="menuToggle" aria-expanded="false" aria-controls="menu" type="button" aria-label="Menu" data-aria="主菜单"><span></span><span></span></button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="view" id="home" data-view="home">
+<div class="hero">
+<div class="bio">
+<div class="eyebrow"><span class="en">Harmonic analysis</span><span class="zh">调和分析</span></div>
+<h1><span class="en">Liangchuan Wu</span><span class="zh">吴良川</span></h1>
+<p class="affil"><span class="en">School of Mathematical Sciences<br>Anhui University <span class="loc">· &nbsp;Hefei, China</span></span><span class="zh">安徽大学数学科学学院 <span class="loc">· &nbsp;合肥</span></span></p>
+<p class="intro en">I study how square functions control oscillation. As the cone of integration narrows to a line, what happens to the best constant in the reverse <i>L</i><sup>p</sup> inequality?</p>
+<p class="intro zh">我一直关心平方函数怎样控制函数的振荡。譬如，把面积积分中的锥逐渐收窄，直到只剩下一条垂线，反向 <i>L</i><sup>p</sup> 不等式的最佳常数会有什么变化？</p>
+<div class="contact"><a href="mailto:wuliangchuan@ahu.edu.cn" class="email"><svg class="ico " aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>wuliangchuan@ahu.edu.cn</a><a href="#about" class="more"><span class="en">About me</span><span class="zh">个人简介</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+<figure class="hero-art">
+<svg id="poisson" viewBox="0 0 552 302" role="img" aria-labelledby="coneTitle coneDesc">
+<title id="coneTitle">Poisson area integral in one dimension</title><desc id="coneDesc">Horizontal sections of the cone have radius αt. At zero aperture only the vertical line remains.</desc>
+<defs>
+<linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c1d9db" stop-opacity=".48"/><stop offset="1" stop-color="#b8d0d5" stop-opacity=".9"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".1" stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="fademask"><rect width="552" height="302" fill="url(#fade)"/></mask>
+<clipPath id="wedge"><path id="wedgepath"/></clipPath>
+<marker id="arrow" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8 2.7 4Z" fill="#375461"/></marker>
+</defs>
+<g mask="url(#fademask)"><g id="wave"></g></g>
+<path id="conefill" fill="url(#surface)"/>
+<use href="#wave" clip-path="url(#wedge)" class="inside"/>
+<path d="M276 265V9" stroke="#375461" stroke-dasharray="4 5" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M12 265H536" stroke="#375461" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+<path id="sides" stroke="#1e5168" stroke-width="1.65" fill="none"/>
+<g id="slice"><line id="bar" stroke="#bd5029" stroke-width="2.7"/><circle id="al" r="4.1" fill="#bd5029"/><circle id="ar" r="4.1" fill="#bd5029"/><circle id="mid" r="3" fill="#bd5029" cx="276" cy="123"/><text id="at" class="formula" y="113" text-anchor="middle" fill="#a13915">αt</text></g>
+<circle cx="276" cy="265" r="4.2" fill="#b54624"/>
+<g fill="#153449" class="formula"><text x="276" y="288" text-anchor="middle">x</text><text x="536" y="286">y</text><text x="288" y="18">t</text></g>
+</svg>
+<figcaption>
+<div class="cctrl">
+<div class="select-alpha"><span><span class="en">Aperture</span><span class="zh">孔径</span> <i>α</i></span>
+<div class="alpha" role="group" aria-label="Choose the aperture" data-aria="选取孔径"><button type="button" data-a="1" aria-pressed="true">1</button><button type="button" data-a=".5" aria-pressed="false">½</button><button type="button" data-a="0" aria-pressed="false">0</button></div></div>
+<div class="growth" aria-live="polite"><span class="en">Order as <i>p</i> → ∞</span><span class="zh">最佳阶（<i>p</i> → ∞）</span><span class="math result" id="order">√<i>p</i></span></div>
+</div>
+<a class="figlink" href="#research/aperture"><span class="en" id="caption">Poisson area integral in one dimension</span><span class="zh" id="capcn">一维 Poisson 面积积分</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</figcaption>
+</figure>
+</div>
+<div class="hgroup"><h2><span class="en">Research</span><span class="zh">研究方向</span></h2><a class="more" href="#research"><span class="en">Research overview</span><span class="zh">研究概述</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+<div class="areas"><a href="#research/square" class="area"><svg class="mini" aria-hidden="true" viewBox="0 0 62 52"><path d="M3.55 10h54.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.55 18h26.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.55 18h26.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.55 26h12.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.55 26h12.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.55 26h12.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.55 26h12.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.55 34h5.9" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M49.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.55 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.05 42h2.4" stroke="currentColor" fill="none" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 18h27.5M31.5 26h13M38.5 34h6" stroke="var(--brick)" fill="none" stroke-width="2.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="en" lang="en">Square functions</span><span class="zh" lang="zh-Hans">平方函数</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p><span class="en" lang="en">I use almost orthogonality and Hoeffding’s inequality to study square functions with several interacting scales.</span><span class="zh" lang="zh-Hans">几个尺度相互制约时，怎样借助几乎正交性和 Hoeffding 不等式得到平方函数的最佳反向估计？</span></p></a><a href="#research/dunkl" class="area"><svg class="mini" aria-hidden="true" viewBox="0 0 62 52"><path d="M51.0 26.0L41.0 43.3L21.0 43.3L11.0 26.0L21.0 8.7L41.0 8.7Z" stroke="currentColor" fill="none" stroke-width="1.15" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.0 26.0L38.0 38.1L24.0 38.1L17.0 26.0L24.0 13.9L38.0 13.9Z" stroke="currentColor" fill="none" stroke-width="1.15" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L50.9 26.0" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L40.9 43.2" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L21.1 43.2" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L11.1 26.0" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L21.1 8.8" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L40.9 8.8" stroke="currentColor" fill="none" stroke-width="1.2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26L51 26L41 8.68Z" fill="var(--brick)" opacity=".83"/><circle cx="31" cy="26" r="1.9" fill="var(--brick)"/></svg><h3><span class="en" lang="en">Dunkl analysis</span><span class="zh" lang="zh-Hans">Dunkl 分析</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p><span class="en" lang="en">Restricting an atom to a Weyl chamber can destroy cancellation. How can we work on each chamber separately?</span><span class="zh" lang="zh-Hans">把一个原子限制在单个 Weyl 腔上，它的积分未必为零。怎样在每个腔上分别估计平方函数？</span></p></a><a href="#research/other" class="area"><svg class="mini" aria-hidden="true" viewBox="0 0 62 52"><path d="M3 26H59M31 3V49" stroke="currentColor" fill="none" stroke-width="1" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.18 4.00L32.24 5.00L32.30 6.00L32.37 7.00L32.44 8.00L32.53 9.00L32.62 10.00L32.73 11.00L32.86 12.00L33.00 13.00L33.17 14.00L33.36 15.00L33.60 16.00L33.89 17.00L34.25 18.00L34.71 19.00L35.33 20.00L36.20 21.00L37.50 22.00L39.67 23.00L44.00 24.00L57.00 25.00" stroke="currentColor" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.45 4.00L33.57 5.00L33.70 6.00L33.84 7.00L34.00 8.00L34.18 9.00L34.38 10.00L34.60 11.00L34.86 12.00L35.15 13.00L35.50 14.00L35.91 15.00L36.40 16.00L37.00 17.00L37.75 18.00L38.71 19.00L40.00 20.00L41.80 21.00L44.50 22.00L49.00 23.00L58.00 24.00" stroke="var(--brick)" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.09 4.00L35.29 5.00L35.50 6.00L35.74 7.00L36.00 8.00L36.29 9.00L36.62 10.00L37.00 11.00L37.43 12.00L37.92 13.00L38.50 14.00L39.18 15.00L40.00 16.00L41.00 17.00L42.25 18.00L43.86 19.00L46.00 20.00L49.00 21.00L53.50 22.00" stroke="currentColor" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.82 48.00L29.76 47.00L29.70 46.00L29.63 45.00L29.56 44.00L29.47 43.00L29.38 42.00L29.27 41.00L29.14 40.00L29.00 39.00L28.83 38.00L28.64 37.00L28.40 36.00L28.11 35.00L27.75 34.00L27.29 33.00L26.67 32.00L25.80 31.00L24.50 30.00L22.33 29.00L18.00 28.00L5.00 27.00" stroke="currentColor" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.55 48.00L28.43 47.00L28.30 46.00L28.16 45.00L28.00 44.00L27.82 43.00L27.62 42.00L27.40 41.00L27.14 40.00L26.85 39.00L26.50 38.00L26.09 37.00L25.60 36.00L25.00 35.00L24.25 34.00L23.29 33.00L22.00 32.00L20.20 31.00L17.50 30.00L13.00 29.00L4.00 28.00" stroke="currentColor" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.91 48.00L26.71 47.00L26.50 46.00L26.26 45.00L26.00 44.00L25.71 43.00L25.38 42.00L25.00 41.00L24.57 40.00L24.08 39.00L23.50 38.00L22.82 37.00L22.00 36.00L21.00 35.00L19.75 34.00L18.14 33.00L16.00 32.00L13.00 31.00L8.50 30.00" stroke="currentColor" fill="none" stroke-width="1.35" opacity="1" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="en" lang="en">Two-weight inequalities</span><span class="zh" lang="zh-Hans">双权不等式</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p><span class="en" lang="en">Which local tests characterize the boundedness of a singular integral when the two measures may have common atoms?</span><span class="zh" lang="zh-Hans">当两个测度可能有公共原子时，怎样用局部检验刻画奇异积分的双权有界性？</span></p></a></div>
+<div class="hgroup"><h2><span class="en">Recent preprints</span><span class="zh">近期预印本</span></h2><a class="more" href="#preprints"><span class="en">All preprints</span><span class="zh">更多预印本</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+<div class="recent"><a class="paperline" href="https://arxiv.org/abs/2612.44992" target="_blank" rel="noopener"><span><strong>Sharp reverse Littlewood–Paley inequalities for dyadic Fourier projections</strong><small>Ji Li and Liangchuan Wu</small></span><span>arXiv:2612.44992 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="paperline" href="https://arxiv.org/abs/2612.05950" target="_blank" rel="noopener"><span><strong>Sharp reverse <i>L</i><sup>p</sup> estimates for the Poisson <i>g</i>-function and area integrals with vanishing aperture</strong><small>Ji Li and Liangchuan Wu</small></span><span>arXiv:2612.05950 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="paperline" href="https://arxiv.org/abs/2611.39778" target="_blank" rel="noopener"><span><strong>Chang–Wilson–Wolff and Hoeffding inequalities for flag square functions</strong><small>Yongsheng Han, Ji Li, Brett D. Wick, and Liangchuan Wu</small></span><span>arXiv:2611.39778 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="paperline" href="https://arxiv.org/abs/2611.39248" target="_blank" rel="noopener"><span><strong>Aperture and kernel dependence of reverse estimates for one-parameter and Zygmund square functions</strong><small>Ji Li and Liangchuan Wu</small></span><span>arXiv:2611.39248 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></section>
+<section class="view" data-view="research" id="research">
+<div class="heading"><h1><span class="en">Research</span><span class="zh">研究方向</span></h1></div>
+<div class="reading">
+<aside class="contents">
+<a href="#research/square"><span class="en">Square functions</span><span class="zh">平方函数</span></a>
+<a href="#research/aperture"><span class="en">From a cone to a line</span><span class="zh">从锥到垂线</span></a>
+<a href="#research/dunkl"><span class="en">Dunkl analysis</span><span class="zh">Dunkl 分析</span></a>
+<a href="#research/other"><span class="en">Two-weight inequalities</span><span class="zh">双权不等式</span></a>
+</aside>
+<div class="essay">
+<section id="square">
+<h2><span class="en">Square functions</span><span class="zh">平方函数</span></h2>
+<p class="en">Suppose that the Poisson area integral of an <i>L</i>² function is bounded by one. In a given cube, how often can the function differ from its average by more than <i>λ</i>? The theorem of Chang, Wilson and Wolff gives a bound of the form <i>C</i> exp(−<i>cλ</i>²) for the proportion of such points.</p>
+<p class="zh">假设一个 <i>L</i>² 函数的 Poisson 面积积分不超过 1。在一个给定的方体内，函数值偏离平均值超过 <i>λ</i> 的点占多大比例？Chang、Wilson 和 Wolff 的定理告诉我们，这一比例不超过 <i>C</i> exp(−<i>cλ</i>²)。</p>
+<p class="en">In 2016, while working on this problem for <a href="https://doi.org/10.1093/imrn/rnz326" target="_blank" rel="noopener">square functions associated with operators</a>, Peng Chen, Xuan Thinh Duong, Lixin Yan and I drew a picture of eight dyadic cubes. Along a chain of cubes the partial sum of squares may grow very little over many generations, or double in just one step. We grouped the cubes according to this sum.</p>
+<p class="zh">2016 年，我和 Peng Chen、Xuan Thinh Duong、颜立新研究<a href="https://doi.org/10.1093/imrn/rnz326" target="_blank" rel="noopener">算子平方函数的指数平方可积性</a>时，画过一幅只有八个二进方体的图。沿着一串逐渐缩小的方体，平方和有时经过许多代仍增长很少，有时一代就翻了一番。我们按累积的平方和给方体分组。</p>
+<p class="en">Years later, a similar diagram appeared in my <a href="https://arxiv.org/abs/2611.39239" target="_blank" rel="noopener">joint work with Ji Li and Jill Pipher</a>. Under suitable localization, regularity and almost orthogonality assumptions, we obtained a Hoeffding inequality for sums of atoms even when the individual atoms have nonzero integral. I used the one-parameter inequality to give <a href="https://doi.org/10.1007/s12220-025-02097-y" target="_blank" rel="noopener">a unified proof</a> of the classical theorem and its operator analogue.</p>
+<p class="zh">几年后，在我和 Ji Li、Jill Pipher <a href="https://arxiv.org/abs/2611.39239" target="_blank" rel="noopener">合作的论文</a>里，又出现了一幅相似的图。在适当的局部化、正则性和几乎正交条件下，即使原子的积分不为零，我们仍能建立原子和的 Hoeffding 不等式。我后来用其中的单参数不等式，给出了经典定理与算子情形的<a href="https://doi.org/10.1007/s12220-025-02097-y" target="_blank" rel="noopener">统一证明</a>。</p>
+<h3><span class="en">An intermediate square function</span><span class="zh">中间态平方函数</span></h3>
+<p class="en">For a double sum of martingale differences, we first take the square sum in <i>I</i>, keeping the sum in <i>J</i> intact.</p>
+<p class="zh">对双参数鞅差的和，我们先对 <i>I</i> 取平方和，对 <i>J</i> 仍作原来的求和。</p>
+<div class="display">(∑<sub><i>I</i></sub> |∑<sub><i>J</i></sub> <i>d</i><sub><i>I,J</i></sub>(<i>x</i>, <i>y</i>)|²)<sup>1/2</sup> = ‖∑<sub><i>J</i></sub> (<i>d</i><sub><i>I,J</i></sub>(<i>x</i>, <i>y</i>))<sub><i>I</i></sub>‖<sub>ℓ²</sub>.</div>
+<p class="en">For fixed <i>x</i>, each vector on the right is still a martingale difference in <i>y</i>. This is what allows us to repeat the argument. My collaborators and I have since studied how to do this for <a href="https://arxiv.org/abs/2611.39778" target="_blank" rel="noopener">flag square functions</a> and for <a href="https://arxiv.org/abs/2611.39248" target="_blank" rel="noopener">Zygmund dilations</a>, where the third scale <i>st</i> depends on both of the first two.</p>
+<p class="zh">固定 <i>x</i>，右边每一个向量仍然是关于 <i>y</i> 的鞅差，这样就可以再做一次。后来我和合作者研究了<a href="https://arxiv.org/abs/2611.39778" target="_blank" rel="noopener">旗结构平方函数</a>和 <a href="https://arxiv.org/abs/2611.39248" target="_blank" rel="noopener">Zygmund 伸缩</a>。后者的第三个尺度 <i>st</i> 同时依赖于前两个尺度，第二步怎样做就成了问题。</p>
+</section>
+<section id="aperture">
+<h2><span class="en">From a cone to a line</span><span class="zh">从锥到垂线</span></h2>
+<p class="en">Let <i>u</i> be the Poisson extension of a function <i>f</i> on the line. At height <i>t</i>, average |<i>t</i>∂<sub><i>t</i></sub><i>u</i>|² over the interval (<i>x</i> − <i>αt</i>, <i>x</i> + <i>αt</i>). Integrate this average against <i>dt</i>/<i>t</i> and take the square root. This gives the normalized area integral <i>A</i><sub>α</sub><i>f</i>(<i>x</i>). What happens to the best constant in</p>
+<p class="zh">设 <i>u</i> 是实直线上函数 <i>f</i> 的 Poisson 延拓。在高度 <i>t</i> 处，对 |<i>t</i>∂<sub><i>t</i></sub><i>u</i>|² 在区间 (<i>x</i> − <i>αt</i>, <i>x</i> + <i>αt</i>) 上取平均，再对 <i>dt</i>/<i>t</i> 积分，开平方，便得到归一化面积积分 <i>A</i><sub>α</sub><i>f</i>(<i>x</i>)。我们关心下面不等式中的最佳常数。</p>
+<div class="display">‖<i>f</i>‖<sub><i>p</i></sub> ≤ <i>C</i><sub><i>p</i></sub>(<i>α</i>) ‖<i>A</i><sub>α</sub><i>f</i>‖<sub><i>p</i></sub><span class="zh">.</span></div>
+<p class="en">as <i>p</i> tends to infinity? For any fixed <i>α</i> &gt; 0 the sharp order is √<i>p</i>. Now take the value at <i>x</i> in place of the average. This gives the Poisson <i>g</i>-function, for which Ji Li and I found that the sharp order is <span class="math">√<span class="rad"><i>p</i> log log <i>p</i></span></span>.</p>
+<p class="zh">无论孔径固定为多小的正数，<i>p</i> 趋于无穷时，最佳阶都是 √<i>p</i>。若把区间平均换成在 <i>x</i> 处的取值，就得到 Poisson <i>g</i> 函数。我和 Ji Li 证明，此时最佳阶为 <span class="math">√<span class="rad"><i>p</i> log log <i>p</i></span></span>。</p>
+<p class="en">In fact, <a href="https://arxiv.org/abs/2612.05950" target="_blank" rel="noopener">however slowly the aperture tends to zero</a> with <i>p</i>, the ratio <i>C</i><sub><i>p</i></sub>(<i>α</i>)/√<i>p</i> tends to infinity. The extra factor <span class="math">√<span class="rad">log log <i>p</i></span></span> also occurs for <a href="https://arxiv.org/abs/2612.44992" target="_blank" rel="noopener">dyadic Fourier projections</a>.</p>
+<p class="zh">事实上，只要<a href="https://arxiv.org/abs/2612.05950" target="_blank" rel="noopener">孔径随 <i>p</i> 趋于零</a>，无论慢到什么程度，<i>C</i><sub><i>p</i></sub>(<i>α</i>)/√<i>p</i> 都趋于无穷。多出来的这个 <span class="math">√<span class="rad">log log <i>p</i></span></span> 因子，也出现在<a href="https://arxiv.org/abs/2612.44992" target="_blank" rel="noopener">二进 Fourier 投影</a>的反向估计中。</p>
+<a class="more" href="#preprints/square"><span class="en">Preprints on square functions</span><span class="zh">平方函数相关预印本</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</section>
+<section id="dunkl">
+<h2><span class="en">Dunkl analysis</span><span class="zh">Dunkl 分析</span></h2>
+<figure class="orbit"><svg viewBox="0 0 300 300" aria-hidden="true"><path d="M150 150L288 150A138 138 0 0 0 219 30.488Z" fill="#c6deda"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L290.00 150.00"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L220.00 28.76"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L80.00 28.76"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L10.00 150.00"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L80.00 271.24"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L220.00 271.24"/><circle cx="150" cy="150" r="96" fill="none" stroke="#6e8d95" stroke-width="1" stroke-dasharray="2 5"/><polygon stroke="#1e536c" fill="none" stroke-width="1.8" points="241.30 179.67 241.30 120.33 130.04 56.10 78.66 85.76 78.66 214.24 130.04 243.90"/><circle cx="241.30" cy="179.67" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="241.30" cy="120.33" r="5.9" fill="#ae4922" stroke="#fff" stroke-width="1.5"/><circle cx="130.04" cy="56.10" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="78.66" cy="85.76" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="78.66" cy="214.24" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="130.04" cy="243.90" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><g fill="#132f42" font-family="Georgia,serif" font-size="23" font-style="italic"><text x="197" y="119">C</text><text x="253" y="123" fill="#a24422">x</text><text x="251" y="189">σx</text></g></svg><figcaption><span class="en">One orbit in the six chambers of <i>A</i>₂</span><span class="zh"><i>A</i>₂ 的六个腔，同一轨道上的六个点</span></figcaption></figure>
+<p class="en">In studying Dunkl area integrals we had to deal with two distances. The heat kernel decays in the orbit distance, while its regularity is measured in the Euclidean distance. Within a Weyl chamber these two distances agree.</p>
+<p class="zh">研究 Dunkl 面积积分时，我们遇到两种距离。热核的衰减涉及轨道距离，正则性估计涉及欧氏距离。在同一个 Weyl 腔内，这两个距离恰好相等。</p>
+<p class="en">There was one difficulty. An atom of integral zero on the whole space may have nonzero integral on each chamber. This is just where the <a href="#research/square">Hoeffding inequality</a> above was useful. It allowed us to prove the sharp reverse estimate with the factor √<i>p</i> by working on each chamber separately.</p>
+<p class="zh">但一个原子在全空间上的积分为零，限制到各个腔上以后，积分可能都不为零。前面提到的 <a href="#research/square">Hoeffding 不等式</a>恰好允许这种情形。于是我们可以逐腔估计，得到带有最佳因子 √<i>p</i> 的反向不等式。</p>
+<h3>Chamber lifting</h3>
+<p class="en">On the line, keep both <i>f</i>(<i>x</i>) and <i>f</i>(−<i>x</i>) for <i>x</i> &gt; 0. The two lines <i>y</i> = ±<i>x</i> become one diagonal on the half-line, and we still have the odd part of <i>f</i>. For a finite reflection group <i>G</i> we put all the values on an orbit together on a fundamental chamber <i>C</i>.</p>
+<p class="zh">以一维反射为例。对每个 <i>x</i> &gt; 0，同时保留 <i>f</i>(<i>x</i>) 与 <i>f</i>(−<i>x</i>)。原来沿 <i>y</i> = ±<i>x</i> 的奇性都落在正半轴上的 <i>y</i> = <i>x</i> 处，函数的奇部也保留了下来。对有限反射群 <i>G</i>，我们在基本腔 <i>C</i> 上令</p>
+<div class="display"><i>Uf</i>(<i>x</i>) = (<i>f</i>(<i>σx</i>))<sub><i>σ</i>∈<i>G</i></sub>, &nbsp; <i>x</i> ∈ <i>C</i>.</div>
+<p class="en">The operator now acts as a matrix on this chamber. We developed this point of view in our work on <a href="https://arxiv.org/abs/2605.25808" target="_blank" rel="noopener">Calderón-type commutators</a> and used it to study <a href="https://doi.org/10.1007/s44146-026-00268-z" target="_blank" rel="noopener">non-radial multipliers</a> and the <a href="https://arxiv.org/abs/2608.23735" target="_blank" rel="noopener">Dunkl Poisson semigroup</a>.</p>
+<p class="zh">这时，算子在基本腔上有了矩阵表示。我们在 <a href="https://arxiv.org/abs/2605.25808" target="_blank" rel="noopener">Calderón 型交换子</a>的工作中发展了这一方法，后来又用它研究<a href="https://doi.org/10.1007/s44146-026-00268-z" target="_blank" rel="noopener">非径向乘子</a>和 <a href="https://arxiv.org/abs/2608.23735" target="_blank" rel="noopener">Dunkl–Poisson 半群</a>。</p>
+<a href="#books" class="more"><span class="en">Our monograph on chamber lifting</span><span class="zh">关于 chamber lifting 的专著</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</section>
+<section id="other">
+<h2><span class="en">Two-weight inequalities</span><span class="zh">双权不等式</span></h2>
+<p class="en">Given two measures <i>σ</i> and <i>ν</i>, I would like to know when the inequality</p>
+<p class="zh">给定两个测度 <i>σ</i> 和 <i>ν</i>，怎样判断下面的不等式是否成立？</p>
+<div class="display">‖<i>T</i>(<i>fσ</i>)‖<sub><i>L</i>²(<i>ν</i>)</sub> ≤ <i>C</i> ‖<i>f</i>‖<sub><i>L</i>²(<i>σ</i>)</sub></div>
+<p class="en">can be checked by testing <i>T</i> and its adjoint on characteristic functions. Even the choice of the testing sets is interesting. In the rank-one Dunkl setting, if the input is supported on an interval <i>I</i> of the positive half-line, the kernel can also be singular on the reflected interval −<i>I</i>.</p>
+<p class="zh">我特别感兴趣的是，什么时候只需用特征函数对算子及其对偶作局部检验。检验区域如何选择，本身就很有意思。以一维 Dunkl 情形为例，输入函数支撑在正半轴上的区间 <i>I</i> 内，核的奇性还可能出现在反射区间 −<i>I</i> 上。</p>
+<p class="en">Related work concerns <a href="https://arxiv.org/abs/2605.30766" target="_blank" rel="noopener">Dunkl–Poisson integrals</a>, the <a href="https://arxiv.org/abs/2610.15002" target="_blank" rel="noopener">compactness of fractional Riesz transforms on curves</a> and the <a href="https://doi.org/10.1016/j.jfa.2025.111028" target="_blank" rel="noopener">Schatten classes of commutators</a>.</p>
+<p class="zh">相关的工作还有 <a href="https://arxiv.org/abs/2605.30766" target="_blank" rel="noopener">Dunkl–Poisson 积分的双权估计</a>、<a href="https://arxiv.org/abs/2610.15002" target="_blank" rel="noopener">曲线上分数阶 Riesz 变换的紧性</a>和<a href="https://doi.org/10.1016/j.jfa.2025.111028" target="_blank" rel="noopener">交换子的 Schatten 类刻画</a>。</p>
+<a href="#preprints/weights" class="more"><span class="en">Preprints on two-weight inequalities</span><span class="zh">双权不等式相关预印本</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</section>
+</div></div>
+</section>
 
-      <section class="section" id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research interests<span class="cn" lang="zh-Hans">研究方向</span></h2>
-        <div class="section-content">
-          <p class="intro">My research is in harmonic analysis, focusing on Chang–Wilson–Wolff (CWW) theory and multiparameter square functions, Dunkl analysis, and two-weight inequalities.</p>
-          <p class="translation" lang="zh-Hans">我的研究领域是调和分析，主要关注 Chang–Wilson–Wolff（CWW）理论与多参数平方函数、Dunkl 分析以及双权不等式。</p>
-        </div>
-      </section>
+<section class="view catalog" data-view="publications" id="publications">
+ <div class="heading"><h1><span class="en" lang="en">Publications</span><span class="zh" lang="zh-Hans">论文</span></h1><span class="count" aria-live="polite"></span></div>
+ <div class="filters"><label class="search"><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search by title or author" data-aria="按题目或作者检索" placeholder="Search by title or author" data-alt="按题目或作者检索"></label>
+ <select class="topicfilter" aria-label="Topic" data-aria="主题"><option value="all" data-alt="全部方向">All topics</option><option value="square" data-alt="平方函数">Square functions</option><option value="dunkl" data-alt="Dunkl 分析">Dunkl analysis</option><option value="weights" data-alt="双权不等式">Two-weight inequalities</option><option value="other" data-alt="其他方向">Other topics</option></select><select class="yearfilter" aria-label="Year" data-aria="年份"><option data-alt="全部年份" value="all">All years</option><option value="inpress" data-alt="待刊">To appear</option><option>2026</option><option>2025</option><option>2024</option><option>2022</option><option>2021</option><option>2018</option><option>2016</option></select><button type="button" class="reset"><span class="en" lang="en">Reset</span><span class="zh" lang="zh-Hans">重置</span></button></div>
+ <p class="none" hidden><span class="en" lang="en">No papers match your search.</span><span class="zh" lang="zh-Hans">没有找到对应的论文。</span></p><section class="yearset"><h2><span class="en" lang="en">To appear</span><span class="zh" lang="zh-Hans">待刊</span></h2><div><article class="paper" data-year="inpress" data-topic="square" id="paper0">
+    <h3>Haar bases for multi-parameter twisted structures</h3><p class="by">Ji Li, Chong-Wei Liang, Brett D. Wick, Liangchuan Wu, and Qingyan Wu</p><p class="venue"><cite>Modern Perspectives in Real and Complex Function Theory with Applications to Operator Theory</cite> </p>
+    <div class="paperlinks"><button type="button" data-bib="0" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="inpress" data-topic="dunkl" id="paper1">
+    <h3>Sharp upper and lower <i>L</i><sup>p</sup> bounds for Dunkl area integrals</h3><p class="by">Der-Chen Chang, Ruming Gong, Ji Li, Chong-Wei Liang, Brett D. Wick, and Liangchuan Wu</p><p class="venue"><cite>Recent Advances in Harmonic Analysis and Partial Differential Equations</cite> </p>
+    <div class="paperlinks"><button type="button" data-bib="1" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2026</h2><div><article class="paper" data-year="2026" data-topic="dunkl" id="paper2">
+    <h3><a href="https://doi.org/10.1007/s44146-026-00268-z" target="_blank" rel="noopener">Chamber lifting and non-radial Dunkl multipliers</a></h3><p class="by">Der-Chen Chang, Ji Li, Chaojie Wen, and Liangchuan Wu</p><p class="venue"><cite>Acta Scientiarum Mathematicarum</cite> (2026)</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1007/s44146-026-00268-z" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2606.01130" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="2" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl" id="paper3">
+    <h3><a href="https://doi.org/10.1017/S144678872610175X" target="_blank" rel="noopener">The fractional Riesz transform and its commutator in Dunkl setting</a></h3><p class="by">Yanping Chen, Xueting Han, and Liangchuan Wu</p><p class="venue"><cite>Journal of the Australian Mathematical Society</cite> First View (2026)</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1017/S144678872610175X" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="3" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper4">
+    <h3><a href="https://doi.org/10.1016/j.jfa.2025.111238" target="_blank" rel="noopener">On maximal functions generated by Hörmander-type spectral multipliers</a></h3><p class="by">Peng Chen, Xixi Lin, Liangchuan Wu, and Lixin Yan</p><p class="venue"><cite>Journal of Functional Analysis</cite> 290 (2026), no. 2, 111238</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1016/j.jfa.2025.111238" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2410.01164" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="4" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other" id="paper5">
+    <h3><a href="https://doi.org/10.1016/j.jde.2025.113748" target="_blank" rel="noopener">Global-in-time maximal regularity for the Cauchy problem of the heat equation in BMO and applications</a></h3><p class="by">Xuan Thinh Duong, Ji Li, Liangchuan Wu, and Lixin Yan</p><p class="venue"><cite>Journal of Differential Equations</cite> 451 (2026), 113748</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1016/j.jde.2025.113748" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2405.01791" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="5" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other" id="paper6">
+    <h3><a href="https://doi.org/10.1007/s40627-025-00184-y" target="_blank" rel="noopener">Lifting Lie algebra on certain decoupled boundaries</a></h3><p class="by">Der-Chen Chang, Ji Li, Alessandro Ottazzi, and Liangchuan Wu</p><p class="venue"><cite>Complex Analysis and its Synergies</cite> 12 (2026), no. 1, 9</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1007/s40627-025-00184-y" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="6" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2025</h2><div><article class="paper" data-year="2025" data-topic="square" id="paper7">
+    <h3><a href="https://doi.org/10.1007/s12220-025-02097-y" target="_blank" rel="noopener">From Hoeffding’s inequality to Chang–Wilson–Wolff theorem—a unified approach</a></h3><p class="by">Liangchuan Wu</p><p class="venue"><cite>The Journal of Geometric Analysis</cite> 35 (2025), no. 9, 261</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1007/s12220-025-02097-y" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="7" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2025" data-topic="other weights" id="paper8">
+    <h3><a href="https://doi.org/10.1016/j.jfa.2025.111028" target="_blank" rel="noopener">Schatten classes and commutators of Riesz transforms in the two weight setting</a></h3><p class="by">Michael Lacey, Ji Li, Brett D. Wick, and Liangchuan Wu</p><p class="venue"><cite>Journal of Functional Analysis</cite> 289 (2025), no. 6, 111028</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1016/j.jfa.2025.111028" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2404.00329" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="8" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2025" data-topic="other" id="paper9">
+    <h3><a href="https://nyjm.albany.edu/j/2025/31-50.html" target="_blank" rel="noopener">Endpoint boundedness of singular integrals: CMO space associated to Schrödinger operators</a></h3><p class="by">Xueting Han, Ji Li, and Liangchuan Wu</p><p class="venue"><cite>New York Journal of Mathematics</cite> 31 (2025), 1345–1380</p>
+    <div class="paperlinks"><a href="https://nyjm.albany.edu/j/2025/31-50.html" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/2504.16827" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="9" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2025" data-topic="square" id="paper10">
+    <h3>A refined good-<i>λ</i> inequality associated to a new square function</h3><p class="by">Der-Chen Chang, Ji Li, Alessandro Ottazzi, and Liangchuan Wu</p><p class="venue"><cite>Annals of Mathematical Sciences and Applications</cite> 10 (2025), no. 3, 461–494</p>
+    <div class="paperlinks"><button type="button" data-bib="10" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2024</h2><div><article class="paper" data-year="2024" data-topic="other" id="paper11">
+    <h3>Taylor polynomial and Hardy spaces on the Shilov boundary of product domains in ℂ<sup>2<i>n</i></sup></h3><p class="by">Der-Chen Chang, Ji Li, Alessandro Ottazzi, and Liangchuan Wu</p><p class="venue"><cite>Annals of Mathematical Sciences and Applications</cite> 9 (2024), no. 3, 643–669</p>
+    <div class="paperlinks"><button type="button" data-bib="11" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2022</h2><div><article class="paper" data-year="2022" data-topic="other" id="paper12">
+    <h3><a href="https://doi.org/10.1007/s12220-022-00875-6" target="_blank" rel="noopener">The CMO-Dirichlet problem for the Schrödinger equation in the upper half-space and characterizations of CMO</a></h3><p class="by">Liang Song and Liangchuan Wu</p><p class="venue"><cite>The Journal of Geometric Analysis</cite> 32 (2022), no. 4, 130</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1007/s12220-022-00875-6" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="12" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2021</h2><div><article class="paper" data-year="2021" data-topic="square" id="paper13">
+    <h3><a href="https://doi.org/10.1093/imrn/rnz326" target="_blank" rel="noopener">Exponential-square integrability, weighted inequalities for the square functions associated to operators, and applications</a></h3><p class="by">Peng Chen, Xuan Thinh Duong, Liangchuan Wu, and Lixin Yan</p><p class="venue"><cite>International Mathematics Research Notices</cite> 2021, no. 23, 18057–18117</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1093/imrn/rnz326" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://arxiv.org/abs/1609.01516" target="_blank" rel="noopener">arXiv <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="13" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2021" data-topic="other" id="paper14">
+    <h3><a href="https://doi.org/10.1007/s12220-020-00382-6" target="_blank" rel="noopener">A <i>q</i>-atomic decomposition of weighted tent spaces on spaces of homogeneous type and its application</a></h3><p class="by">Liang Song and Liangchuan Wu</p><p class="venue"><cite>The Journal of Geometric Analysis</cite> 31 (2021), no. 3, 3029–3059</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1007/s12220-020-00382-6" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="14" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2018</h2><div><article class="paper" data-year="2018" data-topic="square" id="paper15">
+    <h3><a href="https://doi.org/10.1360/N012017-00136" target="_blank" rel="noopener"><span class="en" lang="en">Characterizations of the exponential square class on spaces of homogeneous type and applications</span><span class="zh" lang="zh-Hans">齐型空间上的指数平方类的刻画与应用</span></a></h3><p class="by">Liangchuan Wu and Lixin Yan</p><p class="venue"><cite>Scientia Sinica Mathematica</cite> 48 (2018), no. 10, 1457–1480 (in Chinese)</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1360/N012017-00136" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="15" aria-haspopup="dialog">BibTeX</button></div></article></div></section><section class="yearset"><h2>2016</h2><div><article class="paper" data-year="2016" data-topic="other" id="paper16">
+    <h3><a href="https://doi.org/10.1016/j.jfa.2015.12.016" target="_blank" rel="noopener">Heat kernels, upper bounds and Hardy spaces associated to the generalized Schrödinger operators</a></h3><p class="by">Liangchuan Wu and Lixin Yan</p><p class="venue"><cite>Journal of Functional Analysis</cite> 270 (2016), no. 10, 3709–3749</p>
+    <div class="paperlinks"><a href="https://doi.org/10.1016/j.jfa.2015.12.016" target="_blank" rel="noopener"><span class="en" lang="en">Journal</span><span class="zh" lang="zh-Hans">期刊</span> <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="16" aria-haspopup="dialog">BibTeX</button></div></article></div></section></section>
+<section class="view catalog" data-view="preprints" id="preprints">
+ <div class="heading"><h1><span class="en" lang="en">Preprints</span><span class="zh" lang="zh-Hans">预印本</span></h1><span class="count" aria-live="polite"></span></div>
+ <div class="filters"><label class="search"><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search by title or author" data-aria="按题目或作者检索" placeholder="Search by title or author" data-alt="按题目或作者检索"></label>
+ <select class="topicfilter" aria-label="Topic" data-aria="主题"><option value="all" data-alt="全部方向">All topics</option><option value="square" data-alt="平方函数">Square functions</option><option value="dunkl" data-alt="Dunkl 分析">Dunkl analysis</option><option value="weights" data-alt="双权不等式">Two-weight inequalities</option><option value="other" data-alt="其他方向">Other topics</option></select><button type="button" class="reset"><span class="en" lang="en">Reset</span><span class="zh" lang="zh-Hans">重置</span></button></div>
+ <p class="none" hidden><span class="en" lang="en">No papers match your search.</span><span class="zh" lang="zh-Hans">没有找到对应的论文。</span></p><section class="yearset"><h2>2026</h2><div><article class="paper" data-year="2026" data-topic="square" id="paper17">
+    <h3><a href="https://arxiv.org/abs/2612.44992" target="_blank" rel="noopener">Sharp reverse Littlewood–Paley inequalities for dyadic Fourier projections</a></h3><p class="by">Ji Li and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2612.44992" target="_blank" rel="noopener">arXiv 2612.44992 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="17" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper18">
+    <h3><a href="https://arxiv.org/abs/2612.33986" target="_blank" rel="noopener">Fefferman–Stein distribution inequalities on products of spaces of homogeneous type</a></h3><p class="by">Ji Li, Chong-Wei Liang, Brett D. Wick, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2612.33986" target="_blank" rel="noopener">arXiv 2612.33986 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="18" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper19">
+    <h3><a href="https://arxiv.org/abs/2612.05950" target="_blank" rel="noopener">Sharp reverse <i>L</i><sup>p</sup> estimates for the Poisson <i>g</i>-function and area integrals with vanishing aperture</a></h3><p class="by">Ji Li and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2612.05950" target="_blank" rel="noopener">arXiv 2612.05950 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="19" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper20">
+    <h3><a href="https://arxiv.org/abs/2611.39778" target="_blank" rel="noopener">Chang–Wilson–Wolff and Hoeffding inequalities for flag square functions</a></h3><p class="by">Yongsheng Han, Ji Li, Brett D. Wick, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2611.39778" target="_blank" rel="noopener">arXiv 2611.39778 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="20" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper21">
+    <h3><a href="https://arxiv.org/abs/2611.39248" target="_blank" rel="noopener">Aperture and kernel dependence of reverse estimates for one-parameter and Zygmund square functions</a></h3><p class="by">Ji Li and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2611.39248" target="_blank" rel="noopener">arXiv 2611.39248 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="21" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="square" id="paper22">
+    <h3><a href="https://arxiv.org/abs/2611.39239" target="_blank" rel="noopener">Chernoff–Hoeffding inequalities, almost orthogonality and bounded multi-parameter square functions</a></h3><p class="by">Ji Li, Jill Pipher, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2611.39239" target="_blank" rel="noopener">arXiv 2611.39239 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="22" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl" id="paper23">
+    <h3><a href="https://arxiv.org/abs/2611.26250" target="_blank" rel="noopener">Global-in-time maximal regularity for the Dunkl heat equation in BMO</a></h3><p class="by">Xuejing Huo, Ming-Yi Lee, Chaojie Wen, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2611.26250" target="_blank" rel="noopener">arXiv 2611.26250 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="23" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other" id="paper24">
+    <h3><a href="https://arxiv.org/abs/2611.13501" target="_blank" rel="noopener">Failure of endpoint estimates for lacunary bilinear spherical maximal functions on Heisenberg groups</a></h3><p class="by">Sanghyuk Lee, Ji Li, Chaojie Wen, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2611.13501" target="_blank" rel="noopener">arXiv 2611.13501 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="24" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other" id="paper25">
+    <h3><a href="https://arxiv.org/abs/2610.40100" target="_blank" rel="noopener">Failure of the <i>H</i><sup>1</sup> × <i>H</i><sup>1</sup> → <i>L</i><sup>1/2,∞</sup> estimate for the lacunary bilinear spherical maximal function and applications</a></h3><p class="by">Sanghyuk Lee, Ji Li, Chaojie Wen, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2610.40100" target="_blank" rel="noopener">arXiv 2610.40100 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="25" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other weights" id="paper26">
+    <h3><a href="https://arxiv.org/abs/2610.15002" target="_blank" rel="noopener">Compactness and essential norms for two-weight fractional Riesz transforms on curves</a></h3><p class="by">Ji Li, Chun-Yen Shen, Chaojie Wen, Brett D. Wick, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2610.15002" target="_blank" rel="noopener">arXiv 2610.15002 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="26" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl" id="paper27">
+    <h3><a href="https://arxiv.org/abs/2609.14298" target="_blank" rel="noopener">Non-radial Dunkl multipliers at the <i>L</i><sup>2</sup>-Sobolev threshold</a></h3><p class="by">Der-Chen Chang, Ji Li, Chaojie Wen, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2609.14298" target="_blank" rel="noopener">arXiv 2609.14298 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="27" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other" id="paper28">
+    <h3><a href="https://arxiv.org/abs/2609.13891" target="_blank" rel="noopener">Polynomial corners in finite fields beyond the distinct-degree case</a></h3><p class="by">Ji Li, Chun-Yen Shen, Tuyen Trung Truong, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2609.13891" target="_blank" rel="noopener">arXiv 2609.13891 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="28" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl" id="paper29">
+    <h3><a href="https://arxiv.org/abs/2608.23735" target="_blank" rel="noopener">A Fefferman–Stein inequality for the Dunkl Poisson semigroup and its chamber-lifted formulation</a></h3><p class="by">Yuying Chen, Yanchang Han, Yongsheng Han, Ji Li, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2608.23735" target="_blank" rel="noopener">arXiv 2608.23735 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="29" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="other weights" id="paper30">
+    <h3><a href="https://arxiv.org/abs/2608.21104" target="_blank" rel="noopener">Two-weight commutators for the Bessel Riesz transform with Andersen–Kerman weights</a></h3><p class="by">Ji Li, Chong-Wei Liang, Chaojie Wen, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2608.21104" target="_blank" rel="noopener">arXiv 2608.21104 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="30" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl weights" id="paper31">
+    <h3><a href="https://arxiv.org/abs/2605.30766" target="_blank" rel="noopener">Two-weight inequalities for the Dunkl–Poisson integrals</a></h3><p class="by">Qingdong Guo, Ji Li, Brett D. Wick, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2605.30766" target="_blank" rel="noopener">arXiv 2605.30766 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="31" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl" id="paper32">
+    <h3><a href="https://arxiv.org/abs/2605.25808" target="_blank" rel="noopener">Calderón-type commutators and chamber lifting in the Dunkl setting</a></h3><p class="by">Yongsheng Han, Ming-Yi Lee, Ji Li, Eric Sawyer, and Liangchuan Wu</p>
+    <div class="paperlinks"><a href="https://arxiv.org/abs/2605.25808" target="_blank" rel="noopener">arXiv 2605.25808 <svg class="ico out" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" data-bib="32" aria-haspopup="dialog">BibTeX</button></div></article><article class="paper" data-year="2026" data-topic="dunkl weights" id="paper33">
+    <h3>A two-weight characterization for the heat-truncated rank-one Dunkl–Riesz transform</h3><p class="by">Ji Li, Chun-Yen Shen, Brett D. Wick, and Liangchuan Wu</p><p class="venue"><span class="en" lang="en">Manuscript</span><span class="zh" lang="zh-Hans">论文手稿</span></p>
+    <div class="paperlinks"><button type="button" data-bib="33" aria-haspopup="dialog">BibTeX</button></div></article></div></section></section>
+<section class="view" id="books" data-view="books">
+<div class="heading"><h1><span class="en">Books</span><span class="zh">专著</span></h1></div>
+<div class="book">
+<div class="frontis" aria-hidden="true"><svg viewBox="0 0 300 300" aria-hidden="true"><path d="M150 150L288 150A138 138 0 0 0 219 30.488Z" fill="#c6deda"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L290.00 150.00"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L220.00 28.76"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L80.00 28.76"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L10.00 150.00"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L80.00 271.24"/><path stroke="#738e9a" stroke-width=".95" d="M150 150L220.00 271.24"/><circle cx="150" cy="150" r="96" fill="none" stroke="#6e8d95" stroke-width="1" stroke-dasharray="2 5"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="166.91 156.16 166.91 143.84 146.87 132.27 136.21 138.43 136.21 161.57 146.87 167.73"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="171.89 158.95 171.89 141.05 146.80 126.57 131.31 135.51 131.31 164.49 146.80 173.43"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="176.70 162.06 176.70 137.94 147.10 120.84 126.20 132.91 126.20 167.09 147.10 179.16"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="181.38 165.39 181.38 134.61 147.64 115.13 120.98 130.52 120.98 169.48 147.64 184.87"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="185.99 168.79 185.99 131.21 148.28 109.44 115.73 128.23 115.73 171.77 148.28 190.56"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="190.63 172.10 190.63 127.90 148.82 103.76 110.55 125.86 110.55 174.14 148.82 196.24"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="195.40 175.14 195.40 124.86 149.07 98.11 105.52 123.25 105.52 176.75 149.07 201.89"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="200.40 177.77 200.40 122.23 148.85 92.46 100.74 120.24 100.74 179.76 148.85 207.54"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="205.71 179.85 205.71 120.15 148.00 86.83 96.30 116.68 96.30 183.32 148.00 213.17"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="211.34 181.26 211.34 118.74 146.40 81.24 92.26 112.50 92.26 187.50 146.40 218.76"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="217.31 181.94 217.31 118.06 144.01 75.74 88.69 107.68 88.69 192.32 144.01 224.26"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="223.54 181.88 223.54 118.12 140.84 70.38 85.63 102.25 85.63 197.75 140.84 229.62"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="229.96 181.13 229.96 118.87 136.98 65.19 83.07 96.32 83.07 203.68 136.98 234.81"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="236.45 179.81 236.45 120.19 132.59 60.22 80.95 90.04 80.95 209.96 132.59 239.78"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="242.93 178.13 242.93 121.87 127.90 55.45 79.17 83.58 79.17 216.42 127.90 244.55"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="249.32 176.34 249.32 123.66 123.16 50.82 77.53 77.16 77.53 222.84 123.16 249.18"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="255.54 174.73 255.54 125.27 118.65 46.23 75.81 70.97 75.81 229.03 118.65 253.77"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="261.58 173.61 261.58 126.39 114.65 41.57 73.77 65.17 73.77 234.83 114.65 258.43"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="267.42 173.25 267.42 126.75 111.43 36.68 71.15 59.94 71.15 240.06 111.43 263.32"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="273.04 173.93 273.04 126.07 109.20 31.47 67.75 55.41 67.75 244.59 109.20 268.53"/><polygon fill="none" stroke="#184b62" stroke-width="1.1" opacity=".80" points="278.43 175.83 278.43 124.17 108.15 25.86 63.42 51.69 63.42 248.31 108.15 274.14"/><polygon stroke="#ae4922" fill="none" stroke-width="1.8" points="242.93 178.13 242.93 121.87 127.90 55.45 79.17 83.58 79.17 216.42 127.90 244.55"/><circle cx="242.93" cy="178.13" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="242.93" cy="121.87" r="5.9" fill="#ae4922" stroke="#fff" stroke-width="1.5"/><circle cx="127.90" cy="55.45" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="79.17" cy="83.58" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="79.17" cy="216.42" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/><circle cx="127.90" cy="244.55" r="5.9" fill="#1b536d" stroke="#fff" stroke-width="1.5"/></svg></div>
+<div>
+<div class="eyebrow"><span class="en">Research monograph · Submitted</span><span class="zh">研究专著 · 在投</span></div>
+<h2 lang="en">Chamber Lifting and Calderón–Zygmund Operators in the Dunkl Setting</h2>
+<p class="byline" lang="en">Yongsheng Han, Ming-Yi Lee, Ji Li, Brett D. Wick, and Liangchuan Wu</p>
+<p class="en">In Dunkl analysis, the kernel of a singular integral may have singularities along several reflected copies of the diagonal. We collect the values of a function on each orbit into a vector on one Weyl chamber. The kernel then becomes a matrix whose entries can be studied near the ordinary diagonal of the chamber.</p>
+<p class="zh">在 Dunkl 分析中，奇异积分算子的核可能在对角线的多个反射像上都有奇性。我们在一个 Weyl 腔上把每条轨道上的函数值排成向量。这时核有了矩阵表示，各个矩阵元的奇性都可以在这个腔的普通对角线附近研究。</p>
+<a class="more" href="#research/dunkl"><span class="en">How we came to chamber lifting</span><span class="zh">我们如何想到逐腔处理</span><svg class="ico " aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</div></div></section>
+<section class="view" id="about" data-view="about">
+<div class="heading"><h1><span class="en">About</span><span class="zh">个人简介</span></h1></div>
+<div class="about-row"><h2><span class="en">Liangchuan Wu</span><span class="zh">吴良川</span></h2>
+<div><p class="en">I am an Assistant Research Fellow in the School of Mathematical Sciences at Anhui University in Hefei, China. I work in harmonic analysis, with a particular interest in square functions, Dunkl analysis and two-weight inequalities.</p>
+<p class="zh">我在安徽大学数学科学学院工作，主要研究调和分析中的平方函数、Dunkl 分析和双权不等式。</p>
+<a href="mailto:wuliangchuan@ahu.edu.cn" class="email"><svg class="ico " aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>wuliangchuan@ahu.edu.cn</a></div></div>
+<div class="about-row"><h2><span class="en">Appointments</span><span class="zh">工作经历</span></h2>
+<dl>
+<dt>2021.08 – <span class="en">present</span><span class="zh">至今</span></dt><dd><strong><span class="en">Anhui University</span><span class="zh">安徽大学</span></strong><span class="en">Assistant Research Fellow, School of Mathematical Sciences</span><span class="zh">数学科学学院，助理研究员</span></dd>
+<dt>2023.08 – 2024.08</dt><dd><strong>Macquarie University</strong><span class="en">Postdoctoral Fellow with Ji Li</span><span class="zh">博士后，合作导师 Ji Li</span></dd>
+<dt>2019.09 – 2021.08</dt><dd><strong><span class="en">Sun Yat-sen University</span><span class="zh">中山大学</span></strong><span class="en">Postdoctoral Fellow with Liang Song</span><span class="zh">博士后，合作导师宋亮</span></dd>
+<dt>2017.07 – 2019.06</dt><dd><strong><span class="en">Peking University</span><span class="zh">北京大学</span></strong><span class="en">Postdoctoral Fellow with Baoxiang Wang, Beijing International Center for Mathematical Research</span><span class="zh">北京国际数学研究中心，博士后，合作导师王保祥</span></dd>
+</dl></div>
+<div class="about-row"><h2><span class="en">Education</span><span class="zh">教育背景</span></h2>
+<dl><dt>2012.09 – 2017.06</dt><dd><strong><span class="en">Sun Yat-sen University</span><span class="zh">中山大学</span></strong><span class="en">Ph.D. in Mathematics, advised by Lixin Yan</span><span class="zh">基础数学博士，导师颜立新</span></dd>
+<dt>2008.09 – 2012.06</dt><dd><strong><span class="en">Sun Yat-sen University</span><span class="zh">中山大学</span></strong><span class="en">B.Sc. in Information and Computing Science</span><span class="zh">信息与计算科学学士（基地班）</span></dd></dl>
+</div></section>
 
-      <section class="section" id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education<span class="cn" lang="zh-Hans">教育背景</span></h2>
-        <div class="section-content">
-          <ol class="education-list">
-            <li class="education-entry">
-              <p class="education-date">2012.09–2017.06</p>
-              <div>
-                <h3>Sun Yat-sen University<span lang="zh-Hans">中山大学</span></h3>
-                <p class="education-degree">Ph.D. in Mathematics</p>
-                <p class="education-cn" lang="zh-Hans">基础数学博士</p>
-                <p class="education-advisor">Advisor: Prof. Lixin Yan · <span lang="zh-Hans">导师：颜立新教授</span></p>
-              </div>
-            </li>
-            <li class="education-entry">
-              <p class="education-date">2008.09–2012.06</p>
-              <div>
-                <h3>Sun Yat-sen University<span lang="zh-Hans">中山大学</span></h3>
-                <p class="education-degree">B.Sc. in Information and Computing Science</p>
-                <p class="education-cn" lang="zh-Hans">信息与计算科学学士（基地班）</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="publications" aria-labelledby="publications-title">
-        <h2 id="publications-title">Selected publications<span class="cn" lang="zh-Hans">精选论文</span></h2>
-        <div class="section-content">
-          <ol class="papers">
-            <li class="paper">
-              <h3><a href="https://doi.org/10.1016/j.jfa.2025.111238">On maximal functions generated by Hörmander-type spectral multipliers</a></h3>
-              <p class="authors">Peng Chen, Xixi Lin, Liangchuan Wu, and Lixin Yan</p>
-              <p class="journal"><cite>Journal of Functional Analysis</cite> <strong>290</strong> (2026), no. 2, Article 111238.</p>
-              <div class="paper-links"><a href="https://doi.org/10.1016/j.jfa.2025.111238">Journal <span lang="zh-Hans">期刊</span> ↗</a><a href="https://arxiv.org/abs/2410.01164">arXiv ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3><a href="https://doi.org/10.1016/j.jde.2025.113748">Global-in-time maximal regularity for the Cauchy problem of the heat equation in BMO and applications</a></h3>
-              <p class="authors">Xuan Thinh Duong, Ji Li, Liangchuan Wu, and Lixin Yan</p>
-              <p class="journal"><cite>Journal of Differential Equations</cite> <strong>451</strong> (2026), Article 113748.</p>
-              <div class="paper-links"><a href="https://doi.org/10.1016/j.jde.2025.113748">Journal <span lang="zh-Hans">期刊</span> ↗</a><a href="https://arxiv.org/abs/2405.01791">arXiv ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3><a href="https://doi.org/10.1016/j.jfa.2025.111028">Schatten classes and commutators of Riesz transforms in the two weight setting</a></h3>
-              <p class="authors">Michael Lacey, Ji Li, Brett D. Wick, and Liangchuan Wu</p>
-              <p class="journal"><cite>Journal of Functional Analysis</cite> <strong>289</strong> (2025), no. 6, Article 111028.</p>
-              <div class="paper-links"><a href="https://doi.org/10.1016/j.jfa.2025.111028">Journal <span lang="zh-Hans">期刊</span> ↗</a><a href="https://arxiv.org/abs/2404.00329">arXiv ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3><a href="https://doi.org/10.1007/s12220-025-02097-y">From Hoeffding’s inequality to Chang–Wilson–Wolff theorem—a unified approach</a></h3>
-              <p class="authors">Liangchuan Wu</p>
-              <p class="journal"><cite>The Journal of Geometric Analysis</cite> <strong>35</strong> (2025), no. 9, Article 261.</p>
-              <div class="paper-links"><a href="https://doi.org/10.1007/s12220-025-02097-y">Journal <span lang="zh-Hans">期刊</span> ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3><a href="https://doi.org/10.1093/imrn/rnz326">Exponential-square integrability, weighted inequalities for the square functions associated to operators, and applications</a></h3>
-              <p class="authors">Peng Chen, Xuan Thinh Duong, Liangchuan Wu, and Lixin Yan</p>
-              <p class="journal"><cite>International Mathematics Research Notices</cite> <strong>2021</strong> (2021), no. 23, 18057–18117.</p>
-              <div class="paper-links"><a href="https://doi.org/10.1093/imrn/rnz326">Journal <span lang="zh-Hans">期刊</span> ↗</a><a href="https://arxiv.org/abs/1609.01516">arXiv ↗</a></div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="preprints" aria-labelledby="preprints-title">
-        <h2 id="preprints-title">Selected preprints<span class="cn" lang="zh-Hans">精选预印本与在投论文</span></h2>
-        <div class="section-content">
-          <ol class="papers">
-            <li class="paper">
-              <h3>Chernoff–Hoeffding inequalities, almost orthogonality and bounded multi-parameter square functions</h3>
-              <p class="authors">Ji Li, Jill Pipher, and Liangchuan Wu</p>
-              <p class="journal">Submitted manuscript · <span lang="zh-Hans">在投</span></p>
-            </li>
-            <li class="paper">
-              <h3><a href="https://arxiv.org/abs/2609.13891">Polynomial corners in finite fields beyond the distinct-degree case</a></h3>
-              <p class="authors">Ji Li, Chun-Yen Shen, Tuyen Trung Truong, and Liangchuan Wu</p>
-              <p class="journal">Submitted manuscript · <span lang="zh-Hans">在投</span></p>
-              <div class="paper-links"><a href="https://arxiv.org/abs/2609.13891">arXiv:2609.13891 ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3><a href="https://arxiv.org/abs/2609.14298">Non-radial Dunkl multipliers at the <span class="math-inline"><i>L</i><sup>2</sup>-Sobolev</span> threshold</a></h3>
-              <p class="authors">Der-Chen Chang, Ji Li, Chaojie Wen, and Liangchuan Wu</p>
-              <p class="journal">Submitted manuscript · <span lang="zh-Hans">在投</span></p>
-              <div class="paper-links"><a href="https://arxiv.org/abs/2609.14298">arXiv:2609.14298 ↗</a></div>
-            </li>
-            <li class="paper">
-              <h3>A full rank-one Dunkl–Riesz two-weight theorem</h3>
-              <p class="authors">Ji Li, Chun-Yen Shen, Brett D. Wick, and Liangchuan Wu</p>
-              <p class="journal">Submitted manuscript · <span lang="zh-Hans">在投</span></p>
-            </li>
-            <li class="paper">
-              <h3><a href="https://arxiv.org/abs/2610.40100">Failure of the <span class="math-inline"><i>H</i><sup>1</sup> × <i>H</i><sup>1</sup> ⟶ <i>L</i><sup>1/2,∞</sup></span> estimate for the lacunary bilinear spherical maximal function</a></h3>
-              <p class="authors">Sanghyuk Lee, Ji Li, Chaojie Wen, and Liangchuan Wu</p>
-              <p class="journal">Submitted manuscript · <span lang="zh-Hans">在投</span></p>
-              <div class="paper-links"><a href="https://arxiv.org/abs/2610.40100">arXiv:2610.40100 ↗</a></div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="monograph" aria-labelledby="monograph-title">
-        <h2 id="monograph-title">Research monograph<span class="cn" lang="zh-Hans">在投研究专著</span></h2>
-        <div class="section-content">
-          <div class="paper">
-            <h3>Chamber Lifting and Calderón–Zygmund Operators in the Dunkl Setting</h3>
-            <p class="authors">Yongsheng Han, Ming-Yi Lee, Ji Li, Brett D. Wick, and Liangchuan Wu</p>
-            <p class="journal">Research monograph, 475 pages · Submitted<br><span lang="zh-Hans">研究专著，475 页 · 在投</span></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact<span class="cn" lang="zh-Hans">联系方式</span></h2>
-        <div class="section-content">
-          <a class="contact-email" href="mailto:wuliangchuan@ahu.edu.cn">wuliangchuan@ahu.edu.cn</a>
-          <p class="contact-place">Anhui University · <span lang="zh-Hans">安徽大学</span><br>Hefei, China · <span lang="zh-Hans">中国 · 合肥</span></p>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <span>© 2026 Liangchuan Wu · <span lang="zh-Hans">吴良川</span></span>
-      <a href="#main">Back to top <span lang="zh-Hans">返回顶部</span> ↑</a>
-    </footer>
-  </div>
-</body>
-</html>
+</main>
+<footer><div class="wrap"><span>© 2026 <span class="en">Liangchuan Wu</span><span class="zh">吴良川</span></span><a href="mailto:wuliangchuan@ahu.edu.cn" class="email"><svg class="ico " aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>wuliangchuan@ahu.edu.cn</a><a href="#top" id="toTop"><span class="en">Back to top</span><span class="zh">返回顶部</span> ↑</a></div></footer>
+<dialog id="bib" aria-labelledby="bibtitle"><div class="bhead"><h2 id="bibtitle">BibTeX</h2><button class="close" type="button" aria-label="Close" data-aria="关闭">×</button></div><pre tabindex="0"></pre><p class="copy-result" aria-live="polite"></p><button type="button" class="copy"><span class="en">Copy citation</span><span class="zh">复制引用</span></button></dialog>
+<script>const references=["@incollection{LLWWWHaarbasesfo,\n  author = {Ji Li and Chong-Wei Liang and Brett D. Wick and Liangchuan Wu and Qingyan Wu},\n  title = {{Haar bases for multi-parameter twisted structures}},\n  booktitle = {Modern Perspectives in Real and Complex Function Theory with Applications to Operator Theory},\n  note = {To appear}\n}", "@incollection{CGLLWWSharpuppera,\n  author = {Der-Chen Chang and Ruming Gong and Ji Li and Chong-Wei Liang and Brett D. Wick and Liangchuan Wu},\n  title = {{Sharp upper and lower $L^p$ bounds for Dunkl area integrals}},\n  booktitle = {Recent Advances in Harmonic Analysis and Partial Differential Equations},\n  note = {To appear}\n}", "@article{CLWW2026Chamberlift,\n  author = {Der-Chen Chang and Ji Li and Chaojie Wen and Liangchuan Wu},\n  title = {{Chamber lifting and non-radial Dunkl multipliers}},\n  journal = {Acta Scientiarum Mathematicarum},\n  year = {2026},\n  doi = {10.1007/s44146-026-00268-z},\n  eprint = {2606.01130},\n  archivePrefix = {arXiv}\n}", "@article{CHW2026Thefraction,\n  author = {Yanping Chen and Xueting Han and Liangchuan Wu},\n  title = {{The fractional Riesz transform and its commutator in Dunkl setting}},\n  journal = {Journal of the Australian Mathematical Society},\n  note = {First published online},\n  year = {2026},\n  doi = {10.1017/S144678872610175X}\n}", "@article{CLWY2026Onmaximalfu,\n  author = {Peng Chen and Xixi Lin and Liangchuan Wu and Lixin Yan},\n  title = {{On maximal functions generated by Hörmander-type spectral multipliers}},\n  journal = {Journal of Functional Analysis},\n  volume = {290},\n  number = {2},\n  note = {Article 111238},\n  year = {2026},\n  doi = {10.1016/j.jfa.2025.111238},\n  eprint = {2410.01164},\n  archivePrefix = {arXiv}\n}", "@article{DLWY2026Globalintim,\n  author = {Xuan Thinh Duong and Ji Li and Liangchuan Wu and Lixin Yan},\n  title = {{Global-in-time maximal regularity for the Cauchy problem of the heat equation in BMO and applications}},\n  journal = {Journal of Differential Equations},\n  volume = {451},\n  note = {Article 113748},\n  year = {2026},\n  doi = {10.1016/j.jde.2025.113748},\n  eprint = {2405.01791},\n  archivePrefix = {arXiv}\n}", "@article{CLOW2026LiftingLiea,\n  author = {Der-Chen Chang and Ji Li and Alessandro Ottazzi and Liangchuan Wu},\n  title = {{Lifting Lie algebra on certain decoupled boundaries}},\n  journal = {Complex Analysis and its Synergies},\n  volume = {12},\n  number = {1},\n  note = {Article 9},\n  year = {2026},\n  doi = {10.1007/s40627-025-00184-y}\n}", "@article{W2025FromHoeffdi,\n  author = {Liangchuan Wu},\n  title = {{From Hoeffding's inequality to Chang--Wilson--Wolff theorem---a unified approach}},\n  journal = {The Journal of Geometric Analysis},\n  volume = {35},\n  number = {9},\n  note = {Article 261},\n  year = {2025},\n  doi = {10.1007/s12220-025-02097-y}\n}", "@article{LLWW2025Schattencla,\n  author = {Michael Lacey and Ji Li and Brett D. Wick and Liangchuan Wu},\n  title = {{Schatten classes and commutators of Riesz transforms in the two weight setting}},\n  journal = {Journal of Functional Analysis},\n  volume = {289},\n  number = {6},\n  note = {Article 111028},\n  year = {2025},\n  doi = {10.1016/j.jfa.2025.111028},\n  eprint = {2404.00329},\n  archivePrefix = {arXiv}\n}", "@article{HLW2025Endpointbou,\n  author = {Xueting Han and Ji Li and Liangchuan Wu},\n  title = {{Endpoint boundedness of singular integrals: CMO space associated to Schrödinger operators}},\n  journal = {New York Journal of Mathematics},\n  volume = {31},\n  pages = {1345--1380},\n  year = {2025},\n  url = {https://nyjm.albany.edu/j/2025/31-50.html},\n  eprint = {2504.16827},\n  archivePrefix = {arXiv}\n}", "@article{CLOW2025Arefinedgoo,\n  author = {Der-Chen Chang and Ji Li and Alessandro Ottazzi and Liangchuan Wu},\n  title = {{A refined good-$\\lambda$ inequality associated to a new square function}},\n  journal = {Annals of Mathematical Sciences and Applications},\n  volume = {10},\n  number = {3},\n  pages = {461--494},\n  year = {2025}\n}", "@article{CLOW2024Taylorpolyn,\n  author = {Der-Chen Chang and Ji Li and Alessandro Ottazzi and Liangchuan Wu},\n  title = {{Taylor polynomial and Hardy spaces on the Shilov boundary of product domains in $\\mathbb{C}^{2n}$}},\n  journal = {Annals of Mathematical Sciences and Applications},\n  volume = {9},\n  number = {3},\n  pages = {643--669},\n  year = {2024}\n}", "@article{SW2022TheCMODiric,\n  author = {Liang Song and Liangchuan Wu},\n  title = {{The CMO-Dirichlet problem for the Schrödinger equation in the upper half-space and characterizations of CMO}},\n  journal = {The Journal of Geometric Analysis},\n  volume = {32},\n  number = {4},\n  note = {Article 130},\n  year = {2022},\n  doi = {10.1007/s12220-022-00875-6}\n}", "@article{CDWY2021Exponential,\n  author = {Peng Chen and Xuan Thinh Duong and Liangchuan Wu and Lixin Yan},\n  title = {{Exponential-square integrability, weighted inequalities for the square functions associated to operators, and applications}},\n  journal = {International Mathematics Research Notices},\n  volume = {2021},\n  number = {23},\n  pages = {18057--18117},\n  year = {2021},\n  doi = {10.1093/imrn/rnz326},\n  eprint = {1609.01516},\n  archivePrefix = {arXiv}\n}", "@article{SW2021Aqatomicdec,\n  author = {Liang Song and Liangchuan Wu},\n  title = {{A $q$-atomic decomposition of weighted tent spaces on spaces of homogeneous type and its application}},\n  journal = {The Journal of Geometric Analysis},\n  volume = {31},\n  number = {3},\n  pages = {3029--3059},\n  year = {2021},\n  doi = {10.1007/s12220-020-00382-6}\n}", "@article{WY2018Characteriz,\n  author = {Liangchuan Wu and Lixin Yan},\n  title = {{Characterizations of the exponential square class on spaces of homogeneous type and applications}},\n  journal = {Scientia Sinica Mathematica},\n  volume = {48},\n  number = {10},\n  pages = {1457--1480},\n  note = {In Chinese},\n  year = {2018},\n  doi = {10.1360/N012017-00136}\n}", "@article{WY2016Heatkernels,\n  author = {Liangchuan Wu and Lixin Yan},\n  title = {{Heat kernels, upper bounds and Hardy spaces associated to the generalized Schrödinger operators}},\n  journal = {Journal of Functional Analysis},\n  volume = {270},\n  number = {10},\n  pages = {3709--3749},\n  year = {2016},\n  doi = {10.1016/j.jfa.2015.12.016}\n}", "@misc{LW2026arXiv261244992,\n  author = {Ji Li and Liangchuan Wu},\n  title = {{Sharp reverse Littlewood--Paley inequalities for dyadic Fourier projections}},\n  year = {2026},\n  eprint = {2612.44992},\n  archivePrefix = {arXiv}\n}", "@misc{LLWW2026arXiv261233986,\n  author = {Ji Li and Chong-Wei Liang and Brett D. Wick and Liangchuan Wu},\n  title = {{Fefferman--Stein distribution inequalities on products of spaces of homogeneous type}},\n  year = {2026},\n  eprint = {2612.33986},\n  archivePrefix = {arXiv}\n}", "@misc{LW2026arXiv261205950,\n  author = {Ji Li and Liangchuan Wu},\n  title = {{Sharp reverse $L^p$ estimates for the Poisson $g$-function and area integrals with vanishing aperture}},\n  year = {2026},\n  eprint = {2612.05950},\n  archivePrefix = {arXiv}\n}", "@misc{HLWW2026arXiv261139778,\n  author = {Yongsheng Han and Ji Li and Brett D. Wick and Liangchuan Wu},\n  title = {{Chang--Wilson--Wolff and Hoeffding inequalities for flag square functions}},\n  year = {2026},\n  eprint = {2611.39778},\n  archivePrefix = {arXiv}\n}", "@misc{LW2026arXiv261139248,\n  author = {Ji Li and Liangchuan Wu},\n  title = {{Aperture and kernel dependence of reverse estimates for one-parameter and Zygmund square functions}},\n  year = {2026},\n  eprint = {2611.39248},\n  archivePrefix = {arXiv}\n}", "@misc{LPW2026arXiv261139239,\n  author = {Ji Li and Jill Pipher and Liangchuan Wu},\n  title = {{Chernoff--Hoeffding inequalities, almost orthogonality and bounded multi-parameter square functions}},\n  year = {2026},\n  eprint = {2611.39239},\n  archivePrefix = {arXiv}\n}", "@misc{HLWW2026arXiv261126250,\n  author = {Xuejing Huo and Ming-Yi Lee and Chaojie Wen and Liangchuan Wu},\n  title = {{Global-in-time maximal regularity for the Dunkl heat equation in BMO}},\n  year = {2026},\n  eprint = {2611.26250},\n  archivePrefix = {arXiv}\n}", "@misc{LLWW2026arXiv261113501,\n  author = {Sanghyuk Lee and Ji Li and Chaojie Wen and Liangchuan Wu},\n  title = {{Failure of endpoint estimates for lacunary bilinear spherical maximal functions on Heisenberg groups}},\n  year = {2026},\n  eprint = {2611.13501},\n  archivePrefix = {arXiv}\n}", "@misc{LLWW2026arXiv261040100,\n  author = {Sanghyuk Lee and Ji Li and Chaojie Wen and Liangchuan Wu},\n  title = {{Failure of the $H^1 \\times H^1 \\to L^{1/2,\\infty}$ estimate for the lacunary bilinear spherical maximal function and applications}},\n  year = {2026},\n  eprint = {2610.40100},\n  archivePrefix = {arXiv}\n}", "@misc{LSWWW2026arXiv261015002,\n  author = {Ji Li and Chun-Yen Shen and Chaojie Wen and Brett D. Wick and Liangchuan Wu},\n  title = {{Compactness and essential norms for two-weight fractional Riesz transforms on curves}},\n  year = {2026},\n  eprint = {2610.15002},\n  archivePrefix = {arXiv}\n}", "@misc{CLWW2026arXiv260914298,\n  author = {Der-Chen Chang and Ji Li and Chaojie Wen and Liangchuan Wu},\n  title = {{Non-radial Dunkl multipliers at the $L^2$-Sobolev threshold}},\n  year = {2026},\n  eprint = {2609.14298},\n  archivePrefix = {arXiv}\n}", "@misc{LSTW2026arXiv260913891,\n  author = {Ji Li and Chun-Yen Shen and Tuyen Trung Truong and Liangchuan Wu},\n  title = {{Polynomial corners in finite fields beyond the distinct-degree case}},\n  year = {2026},\n  eprint = {2609.13891},\n  archivePrefix = {arXiv}\n}", "@misc{CHHLW2026arXiv260823735,\n  author = {Yuying Chen and Yanchang Han and Yongsheng Han and Ji Li and Liangchuan Wu},\n  title = {{A Fefferman--Stein inequality for the Dunkl Poisson semigroup and its chamber-lifted formulation}},\n  year = {2026},\n  eprint = {2608.23735},\n  archivePrefix = {arXiv}\n}", "@misc{LLWW2026arXiv260821104,\n  author = {Ji Li and Chong-Wei Liang and Chaojie Wen and Liangchuan Wu},\n  title = {{Two-weight commutators for the Bessel Riesz transform with Andersen--Kerman weights}},\n  year = {2026},\n  eprint = {2608.21104},\n  archivePrefix = {arXiv}\n}", "@misc{GLWW2026arXiv260530766,\n  author = {Qingdong Guo and Ji Li and Brett D. Wick and Liangchuan Wu},\n  title = {{Two-weight inequalities for the Dunkl--Poisson integrals}},\n  year = {2026},\n  eprint = {2605.30766},\n  archivePrefix = {arXiv}\n}", "@misc{HLLSW2026arXiv260525808,\n  author = {Yongsheng Han and Ming-Yi Lee and Ji Li and Eric Sawyer and Liangchuan Wu},\n  title = {{Calderón-type commutators and chamber lifting in the Dunkl setting}},\n  year = {2026},\n  eprint = {2605.25808},\n  archivePrefix = {arXiv}\n}", "@misc{LSWW2026Atwoweightc,\n  author = {Ji Li and Chun-Yen Shen and Brett D. Wick and Liangchuan Wu},\n  title = {{A two-weight characterization for the heat-truncated rank-one Dunkl--Riesz transform}},\n  year = {2026},\n  note = {Manuscript}\n}"];
+(()=>{
+'use strict';
+const one=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const root=document.documentElement;
+let cn=false, current='', aperture=1;
+const menu=one('#menu'),toggle=one('#menuToggle'), panes=all('.view'), books=all('.catalog');
+const closeNav=()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')};
+toggle.onclick=()=>{const on=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',on);if(on)one('a',menu).focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeNav();toggle.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('a'))closeNav()});
+document.querySelector('.skip').onclick=e=>{e.preventDefault();one('main').focus()};
+one('#toTop').onclick=e=>{e.preventDefault();window.scrollTo(0,0);one('.brand').focus({preventScroll:true})};
+function fold(t){return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9λ\u4e00-\u9fff]+/g,' ')}
+function filter(el){
+ const q=fold(one('input',el).value).split(' ').filter(Boolean),cat=one('.topicfilter',el).value,year=one('.yearfilter',el)?.value||'all';
+ let n=0;
+ for(const p of all('.paper',el)){
+   const terms=fold(p.textContent+' '+references[p.querySelector('button').dataset.bib]);
+   p.hidden=!((cat==='all'||p.dataset.topic.split(' ').includes(cat))&&(year==='all'||year===p.dataset.year)&&q.every(a=>terms.includes(a)));
+   if(!p.hidden)n++;
+ }
+ for(const group of all('.yearset',el))group.hidden=!one('.paper:not([hidden])',group);
+ one('.none',el).hidden=n!==0;one('.count',el).textContent=n;
+}
+function reset(el,cat='all'){
+ one('input',el).value='';
+ for(const x of all('select',el))x.value='all';
+ if(['square','dunkl','weights','other'].includes(cat))one('.topicfilter',el).value=cat;
+ filter(el);
+}
+for(const el of books){
+ el.addEventListener('input',()=>filter(el));el.addEventListener('change',()=>filter(el));one('.reset',el).onclick=()=>reset(el);filter(el);
+}
+const dialog=one('#bib'), output=one('pre',dialog), message=one('.copy-result');
+for(const b of all('[data-bib]'))b.onclick=()=>{output.textContent=references[Number(b.dataset.bib)];message.textContent='';dialog.showModal()};
+one('.close',dialog).onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog&& !dialog.matches(':hover'))dialog.close()});
+one('.copy',dialog).onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText(output.textContent);ok=true}catch{
+   const range=document.createRange();range.selectNodeContents(output);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+   try{ok=document.execCommand('copy')}catch{} if(ok)selection.removeAllRanges();
+ }
+ message.textContent=ok?(cn?'已复制引用。':'Citation copied.'):(cn?'请复制已选中的文字。':'Please copy the selected text.');
+};
+function pageTitle(){
+ const a=one('nav [aria-current]');
+ document.title=(current==='home'||!a?'':one(cn?'.zh':'.en',a).textContent+' · ')+(cn?'吴良川 | 安徽大学数学科学学院':'Liangchuan Wu · 吴良川 | Anhui University');
+}
+function lang(zh){
+ cn=zh;root.lang=zh?'zh-Hans':'en';
+ for(const item of all('[data-aria]')){
+  item.dataset.en??=item.getAttribute('aria-label');item.setAttribute('aria-label',zh?item.dataset.aria:item.dataset.en);
+ }
+ for(const item of all('[data-alt]')){
+  const field=item.tagName==='INPUT'?'placeholder':'textContent';
+  item.dataset.en??=item[field];item[field]=zh?item.dataset.alt:item.dataset.en;
+ }
+ one('#coneTitle').textContent=cn?'一维 Poisson 平方函数':'One-dimensional Poisson square functions';
+ one('#coneDesc').textContent=cn?'孔径为正时，锥在高度 t 处的截面半径为 αt。孔径为零时只沿垂线积分。':'At height t the cone has radius αt. At aperture zero we integrate along the vertical line.';
+ pageTitle();
+}
+one('#lang').onclick=()=>{closeNav();lang(!cn);
+ try{const u=new URL(location.href);if(cn)u.searchParams.set('lang','zh');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch{}
+};
+function route(){
+ let [id,anchor]=location.hash.slice(1).split('/');
+ if(id==='education'||id==='contact')id='about';if(id==='monograph')id='books';
+ const focus=panes.find(p=>p.id===id)||one('#home');
+ current=focus.id;
+ if(dialog.open)dialog.close();
+ for(const p of panes)p.hidden=p!==focus;
+ for(const a of all('nav a,.contents a')){
+   if(a.hash===(a.closest('nav')?'#'+current:'#research/'+(anchor||'square')))a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+ }
+ if(books.includes(focus))reset(focus,anchor);
+ closeNav();pageTitle();
+ const target=current==='research'&&['aperture','square','dunkl','other'].includes(anchor)&&document.getElementById(anchor);
+ if(target)target.scrollIntoView({block:'start'});else{
+   window.scrollTo(0,0);
+   requestAnimationFrame(()=>{if(current===focus.id&&window.scrollY>0&&window.scrollY<115)window.scrollTo(0,0)});
+ }
+ const title=one(target?'h2':'h1',target||focus);
+ if(title&&location.hash){title.setAttribute('tabindex','-1');title.focus({preventScroll:true})}
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);
+window.addEventListener('load',route,{once:true});
+let queued=false;
+window.addEventListener('scroll',()=>{
+ if(current!=='research'||queued)return;
+ queued=true;
+ requestAnimationFrame(()=>{
+  queued=false;
+  const active=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2?'other':all('.essay section').filter(e=>e.getBoundingClientRect().top<innerHeight*.35).pop()?.id||'square';
+  for(const a of all('.contents a')){if(a.hash==='#research/'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+ });
+},{passive:true});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&a.hash!=='#main'&&a.hash!=='#top'){e.preventDefault();route()}
+});
+function traces(){
+ const wave=one('#wave');
+ for(let k=0;k<=37;k++){
+  const t=k/37,curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+  let d='';
+  for(let x=3;x<=549;x+=1.5){
+   const u=x-276;
+   const wav=20*Math.exp(-1.18*t)*Math.sin(.028*u+.4)+11.2*Math.exp(-2.85*t)*Math.sin(.068*u+1.7)+8*Math.exp(-5.18*t)*Math.cos(.123*u+1.1)+3.5*Math.exp(-9.8*t)*Math.sin(.233*u+2.1);
+   const y=224-188*t-wav;
+   d+=(x===3?'M':'L')+x+' '+y.toFixed(2);
+  }
+  curve.setAttribute('d',d);curve.setAttribute('fill','none');curve.setAttribute('stroke','currentColor');curve.setAttribute('stroke-width',1.08);curve.setAttribute('opacity',(1-.53*t).toFixed(2));wave.appendChild(curve);
+ }
+}
+const set=(id,attr,v)=>one(id).setAttribute(attr,String(v));
+function draw(a){
+ aperture=a;
+ const L=276-242*a,R=276+242*a,d='M'+L+' 23L276 265L'+R+' 23';
+ set('#wedgepath','d',d+'Z');set('#conefill','d',d+'Z');set('#sides','d',a?d:'M276 265V23');
+ set('#sides','stroke',a?'#1f4f66':'#b24b23');set('#sides','stroke-width',a?1.65:2.7);
+ set('#slice','opacity',Math.min(a*5,1));
+ for(const [side,sgn] of [['#al',-1],['#ar',1]]){
+  const x=276+sgn*142*a;
+  set(side,'cx',x);set(side,'cy',123);set('#bar',sgn===1?'x2':'x1',x);
+ }
+ set('#bar','y1',123);set('#bar','y2',123);set('#at','x',276+71*a);
+}
+let anim;
+function setAlpha(a){
+ cancelAnimationFrame(anim);const start=performance.now(),from=aperture;
+ for(const b of all('[data-a]'))b.setAttribute('aria-pressed',Number(b.dataset.a)===a);
+ const zero=a===0;
+ one('#order').innerHTML=zero?'√<span class="rad"><i>p</i> log log <i>p</i></span>':'√<i>p</i>';
+ one('.cctrl').classList.toggle('long',zero);
+ one('#caption').innerHTML=zero?'Poisson <i>g</i>-function in one dimension':'Poisson area integral in one dimension';
+ one('#capcn').innerHTML=zero?'一维 Poisson <i>g</i> 函数':'一维 Poisson 面积积分';
+ function frame(tm){const t=Math.min(1,Math.max(0,(tm-start)/320));draw(t===1?a:from+(a-from)*t*t*(3-2*t));if(t<1)anim=requestAnimationFrame(frame)}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)draw(a);else anim=requestAnimationFrame(frame);
+}
+all('[data-a]').forEach(b=>b.onclick=()=>setAlpha(Number(b.dataset.a)));
+traces();draw(1);lang(new URLSearchParams(location.search).get('lang')==='zh');route();
+})();
+</script>
+</body></html>
